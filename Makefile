@@ -13,7 +13,7 @@ SHELL := /usr/bin/env bash
 ROOT := ${CURDIR}
 
 # Env dirs
-ENV_DIR := $(ROOT)/environments/local
+ENV_DIR := $(ROOT)/terraform/environments/local
 
 # Terraform minimal version to use with this deployment
 TF_MIN_VERSION := "1.5.2"
