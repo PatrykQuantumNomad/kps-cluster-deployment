@@ -6,16 +6,14 @@ terraform {
 }
 
 # --------------------------------------------------------------------------------------------------
-# Include all root `terragrunt.hcl` configurations.
-# Root configurations contain settings that are common across all components and/or
-# environments.
+# Include the root `terragrunt.hcl` configuration
 # --------------------------------------------------------------------------------------------------
 include "root" {
   path = find_in_parent_folders()
 }
 
 # --------------------------------------------------------------------------------------------------
-# Block to generate the helm_values.yaml for the terraform module for this environmnet
+# Generate helm_values.yaml if it doesn't exist
 # --------------------------------------------------------------------------------------------------
 generate "helm_values" {
   path = "helm_values.yaml"
@@ -36,7 +34,8 @@ EOF
 # --------------------------------------------------------------------------------------------------
 inputs = {
   kubernetes_deployment_configuration = {
-      config_path   = "~/.kube/config"
-      namespace     = "kps"
+      config_path     = "~/.kube/config"
+      config_context  = "kind-local"
+      namespace       = "kps"
     }
 }

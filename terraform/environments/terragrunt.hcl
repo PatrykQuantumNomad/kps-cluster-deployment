@@ -1,5 +1,5 @@
 # --------------------------------------------------------------------------------------------------
-# Block to generate provider.tf for the terraform module if it doesn't exist
+# Generate provider.tf if it doesn't exist
 # --------------------------------------------------------------------------------------------------
 generate "provider" {
   path = "provider.tf"
@@ -8,6 +8,7 @@ generate "provider" {
 provider "helm" {
   kubernetes {
     config_path = pathexpand(var.kubernetes_deployment_configuration.config_path)
+    config_context = pathexpand(var.kubernetes_deployment_configuration.config_context)
   }
 }
 
