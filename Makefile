@@ -13,7 +13,7 @@ SHELL := /usr/bin/env bash
 ROOT := ${CURDIR}
 
 # Env dirs
-ENV_DIR := $(ROOT)/terraform/environments/local
+ENV_DIR ?= $(ROOT)/terraform/environments/local
 
 # Terraform minimal version to use with this deployment
 TF_MIN_VERSION := "1.5.2"
@@ -39,13 +39,13 @@ validate-tf-version: ## Checks if correct terraform version is set.
 	@bash -c '[[ "$$(terraform version | head -n 1)" == *"${TF_MIN_VERSION}"* ]] || { echo "Error: Terraform version ${TF_MIN_VERSION} is required."; exit 1; }'
 
 .PHONY: infra-plan
-infra-plan: ## Run terragrunt plan against local environment. Usage: `make infra-plan`
+infra-plan: ## Run terragrunt plan against the specified environment. Usage: `make infra-plan`
 	$(call execute_terragrunt, $(ENV_DIR), plan)
 
 .PHONY: infra-apply
-infra-apply: ## Run terragrunt apply against local environment. Usage: `make infra-apply`
+infra-apply: ## Run terragrunt apply against the specified environment. Usage: `make infra-apply`
 	$(call execute_terragrunt, $(ENV_DIR), apply)
 
 .PHONY: infra-destroy
-infra-destroy: ## Run terragrunt destroy against local environment. Usage: `make infra-destroy`
+infra-destroy: ## Run terragrunt destroy against the specified environment. Usage: `make infra-destroy`
 	$(call execute_terragrunt, $(ENV_DIR), destroy)
