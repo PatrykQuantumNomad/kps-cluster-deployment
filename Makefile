@@ -44,7 +44,7 @@ test: ## Test (note: this requires the docker engine running on /var/run/docker.
 		-v $(CURDIR):/workspace \
 		gcr.io/cloud-foundation-cicd/cft/developer-tools-krm:1.17.7 \
 		/bin/bash -c 'cd tests ; \
-		(kind create cluster --name test --config <(curl https://raw.githubusercontent.com/hashicorp/learn-terraform-deploy-nginx-kubernetes-provider/main/kind-config.yaml) && \
+		(kind create cluster --name test && \
 		rm -f go.mod go.sum && \
 		go mod init kps-cluster-deployment-tests && \
 		go mod edit -require k8s.io/client-go@v0.28.0-alpha.3 && \
