@@ -13,7 +13,7 @@ provider "helm" {
 }
 
 terraform {
-  required_version = "~> 1.6.5"
+  required_version = "~> 1.5.2"
 
   required_providers {
     helm = {
