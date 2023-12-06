@@ -7,7 +7,7 @@
 .DEFAULT_GOAL := help
 
 ENV ?= /workspace/terraform/environments/local # Default value assumes a kubernetes context configured with name kind-local
-DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:local
+DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:8bef4dd
 
 define execute_terragrunt
 	@docker run --rm --net=host -it \
