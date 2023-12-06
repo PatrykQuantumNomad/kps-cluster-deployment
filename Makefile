@@ -6,7 +6,7 @@
 
 .DEFAULT_GOAL := help
 
-ENV ?= /workspace/terraform/environments/test # Default value assumes a kubernetes context configured with name kind-test
+ENV ?= /workspace/terraform/environments/local # Default value assumes a kubernetes context configured with name kind-local
 DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:local
 
 define execute_terragrunt
@@ -45,10 +45,10 @@ test: ## Test (note: this requires the docker engine running on /var/run/docker.
 		-v $(CURDIR):/workspace \
 		$(DEVELOPER_TOOLS) \
 		/bin/bash -c 'cd tests ; \
-			(kind create cluster --name test && \
+			(kind create cluster --name local && \
 			rm -f go.mod go.sum && \
 			go mod init kps-cluster-deployment-tests && \
 			go mod edit -require k8s.io/client-go@v0.28.0-alpha.3 && \
 			go mod tidy && \
 			go test -v .) ; \
-			kind delete cluster --name test'
+			kind delete cluster --name local'

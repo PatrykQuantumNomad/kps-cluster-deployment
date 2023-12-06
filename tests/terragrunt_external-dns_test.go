@@ -12,14 +12,14 @@ import (
 
 func TestExternalDnsProvisioning(t *testing.T) {
 	terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
-		TerraformDir:    "../terraform/environments/test/external-dns",
+		TerraformDir:    "../terraform/environments/local/external-dns",
 		TerraformBinary: "terragrunt",
 	})
 
 	defer terraform.Destroy(t, terraformOptions)
 	terraform.InitAndApply(t, terraformOptions)
 
-	kubectlOptions := k8s.NewKubectlOptions("", "", "kps")
+	kubectlOptions := k8s.NewKubectlOptions("kind-local", "", "kps")
 
 	pods := k8s.ListPods(t, kubectlOptions, metav1.ListOptions{LabelSelector: "app.kubernetes.io/name=external-dns"})
 	assert.Equal(t, 1, len(pods))

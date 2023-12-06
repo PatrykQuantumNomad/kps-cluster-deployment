@@ -35,7 +35,7 @@ EOF
 inputs = {
   kubernetes_deployment_configuration = {
       config_path     = "~/.kube/config"
-      config_context  = "kind-test"
+      config_context  = "kind-local"
       namespace       = "kps"
     }
 }
