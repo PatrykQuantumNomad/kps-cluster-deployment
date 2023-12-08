@@ -7,7 +7,7 @@
 .DEFAULT_GOAL := help
 
 ENV ?= /workspace/terraform/environments/local # Default value assumes a kubernetes context configured with name kind-local
-DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:8bef4dd
+DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:local
 
 define execute_terragrunt
 	@docker run --rm --net=host -it \
@@ -39,16 +39,12 @@ destroy: ## Run terragrunt destroy against the specified environment
 	$(call execute_terragrunt, $(ENV), destroy)
 
 .PHONY: test
-test: ## Test (note: this requires the docker engine running on /var/run/docker.sock)
-	@docker run --rm --net=host \
-		-v /var/run/docker.sock:/var/run/docker.sock \
-		-v $(CURDIR):/workspace \
-		$(DEVELOPER_TOOLS) \
-		/bin/bash -c 'cd tests ; \
-			(kind create cluster --name local && \
-			rm -f go.mod go.sum && \
-			go mod init kps-cluster-deployment-tests && \
-			go mod edit -require k8s.io/client-go@v0.28.0-alpha.3 && \
-			go mod tidy && \
-			go test -v .) ; \
-			kind delete cluster --name local'
+test: ## Run integration tests
+	@bash -c 'cd tests ; \
+		(kind create cluster --name local && \
+		rm -f go.mod go.sum && \
+		go mod init kps-cluster-deployment-tests && \
+		go mod edit -require k8s.io/client-go@v0.28.0-alpha.3 && \
+		go mod tidy && \
+		go test -v .) ; \
+		kind delete cluster --name local'

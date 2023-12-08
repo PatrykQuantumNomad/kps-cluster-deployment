@@ -2,6 +2,9 @@
   "recommendations": [
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "redhat.vscode-yaml"
+    "redhat.vscode-yaml",
+    "hashicorp.terraform",
+    "golang.go",
+    "ms-vscode.makefile-tools"
   ]
 }

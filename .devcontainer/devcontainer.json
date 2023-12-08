@@ -1,0 +1,28 @@
+{
+  "name": "Developer Tools",
+  "image": "gcr.io/tcinc-dev/kps/developer-tools:local",
+  "runArgs": [
+    "--rm",
+    "--env=DISPLAY",
+		"--net=host"
+	],
+  "customizations": {
+    "vscode": {
+      "extensions":
+      [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-yaml",
+        "hashicorp.terraform",
+        "golang.go",
+        "ms-vscode.makefile-tools"
+      ]
+    }
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=/home/maciuszek/.gitconfig-tcinc,target=/home/vscode/.gitconfig,type=bind",
+    "source=/home/maciuszek/.ssh/,target=/home/vscode/.ssh/,type=bind"
+  ],
+  "postCreateCommand": "sudo apt update ; sudo apt install -y wish"
+}
