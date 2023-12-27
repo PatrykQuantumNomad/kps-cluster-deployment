@@ -1,3 +1,6 @@
+# vscode files
+*.code-workspace
+
 # Terraform/Terragrunt files
 .terraform
 terraform.tfstate
@@ -23,5 +26,5 @@ out/
 # versions.
 .terraform.lock.hcl
 
-# Ignore gcr.io/cloud-foundation-cicd/cft/developer-tools-krm /workspace files
+# Ignore gcr.io/tcinc-dev/kps/developer-tools /workspace files
 /test
