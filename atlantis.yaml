@@ -1,0 +1,7 @@
+version: 3
+parallel_plan: true
+parallel_apply: true
+projects:
+- name: gke-stage
+  dir: gke/environments/stage
+  terraform_version: 1.6.6
