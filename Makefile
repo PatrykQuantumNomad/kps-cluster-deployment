@@ -1,50 +1,33 @@
-# -----------------------------------------------------------------------------
-# Makefile for executing Terraform
-# Version: 1.0.0
-# Date: 2023-11-28
-# -----------------------------------------------------------------------------
+# Makefile to for TerraGrunt development
+#
+# Copyright © 2023 Translucent Computing Inc.
 
-.DEFAULT_GOAL := help
+SHELL := /usr/bin/env bash
 
-ENV ?= /workspace/terraform/environments/local # Default value assumes a kubernetes context configured with name kind-local
-DEVELOPER_TOOLS := gcr.io/tcinc-dev/kps/developer-tools:local
+# Variables - Developer Tools
+REGISTRY_URL := gcr.io/cloud-foundation-cicd
+DOCKER_IMAGE_DEVELOPER_TOOLS := cft/developer-tools
+DOCKER_TAG_VERSION_DEVELOPER_TOOLS := 1.18.2
 
-define execute_terragrunt
-	@docker run --rm --net=host -it \
-		-v ~/.kube/config:/root/.kube/config \
-		-v $(CURDIR):/workspace \
-		$(DEVELOPER_TOOLS) \
-		terragrunt --terragrunt-working-dir $(1) run-all $(2)
-endef
-
+# Help target to display available commands
 .PHONY: help
-help: ## Display available make targets
+help:
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-.PHONY: check-system
-check-system: ## Check if required software for infra provisioning is installed
-	@echo "Validating Software..."
-	@bash -c 'docker info > /dev/null 2>&1 && echo "Docker engine is running" || echo "Error: No docker engine is running"'
+# Generate documentation
+.PHONY: docker_generate_docs
+docker_generate_docs: ## Generate docs
+	docker run --rm -it \
+		-v $(CURDIR):/workspace \
+		$(REGISTRY_URL)/${DOCKER_IMAGE_DEVELOPER_TOOLS}:${DOCKER_TAG_VERSION_DEVELOPER_TOOLS} \
+		/bin/bash -c 'source /usr/local/bin/task_helper_functions.sh && generate_docs'
 
-.PHONY: plan
-plan: ## Run terragrunt plan against the specified environment
-	$(call execute_terragrunt, $(ENV), plan)
 
-.PHONY: apply
-apply: ## Run terragrunt apply against the specified environment
-	$(call execute_terragrunt, $(ENV), apply)
-
-.PHONY: destroy
-destroy: ## Run terragrunt destroy against the specified environment
-	$(call execute_terragrunt, $(ENV), destroy)
-
-.PHONY: test
-test: ## Run integration tests
-	@bash -c 'cd tests ; \
-		(kind create cluster --name local && \
-		rm -f go.mod go.sum && \
-		go mod init kps-cluster-deployment-tests && \
-		go mod edit -require k8s.io/client-go@v0.28.0-alpha.3 && \
-		go mod tidy && \
-		go test -v .) ; \
-		kind delete cluster --name local'
+# Enter docker container for local development
+.PHONY: docker_run
+docker_run: ## Enter docker container for local development
+	docker run --rm -it \
+		-e CFT_DISABLE_INIT_CREDENTIALS=yes \
+		-v "$(CURDIR)":/workspace \
+		$(REGISTRY_URL)/${DOCKER_IMAGE_DEVELOPER_TOOLS}:${DOCKER_TAG_VERSION_DEVELOPER_TOOLS} \
+		/bin/bash
