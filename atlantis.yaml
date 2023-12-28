@@ -1,7 +1,7 @@
 version: 3
+automerge: true
 parallel_plan: false
 parallel_apply: false
 projects:
 - name: gke-stage
   dir: gke/environments/stage
-  terraform_version: 1.6.6
