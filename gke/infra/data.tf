@@ -43,7 +43,7 @@ data "google_iam_policy" "default" {
     role = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
 
     members = [
-      "serviceAccount:service-${data.google_project.project.project_id}@container-engine-robot.iam.gserviceaccount.com"
+      "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
     ]
   }
 }
