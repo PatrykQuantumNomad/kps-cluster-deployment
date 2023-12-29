@@ -5,6 +5,12 @@
  */
 
 
+# Update policies
+resource "google_project_iam_policy" "default" {
+  project     = var.project_id
+  policy_data = "${data.google_iam_policy.default.policy_data}"
+}
+
 # Create GKE cluster
 module "cluster" {
   source          = "../../../../../../modules/gke_cluster_standard"
