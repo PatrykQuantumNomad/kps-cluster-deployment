@@ -4,11 +4,13 @@
  * Copyright 2023 Translucent Computing Inc.
  */
 
-
-# Update policies
-resource "google_project_iam_policy" "default" {
-  project     = var.project_id
-  policy_data = "${data.google_iam_policy.default.policy_data}"
+# Update policies to allow GKE SA to access KMS
+resource "google_project_iam_binding" "gke_kms" {
+  project = var.project_id
+  role    =  "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+  members = [
+    "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
+  ]
 }
 
 # Create GKE cluster
