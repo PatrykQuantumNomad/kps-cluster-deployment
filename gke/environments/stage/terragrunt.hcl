@@ -97,8 +97,8 @@ inputs = {
 
   # define maintenance window
   maintenance_config =  {
-    start_time = "2023-12-27T06:00:00Z" # UTC-5
-    end_time = "2023-12-27T12:00:00Z" # 6h in length
+    start_time = "2023-12-28T05:00:00Z" # UTC-5
+    end_time = "2023-12-28T17:00:00Z" # 12h in length
     recurrence = "FREQ=WEEKLY;BYDAY=SA" # Only Saturday
   }
 }
