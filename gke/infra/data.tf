@@ -31,3 +31,19 @@ data "terraform_remote_state" "atlantis" {
     prefix = var.data_atlantis_bucket_prefix
   }
 }
+
+# Get project details
+data "google_project" "project" {}
+
+# Generates an IAM policy document that may be referenced by and applied to other Google Cloud Platform IAM resources
+data "google_iam_policy" "default" {
+
+  # Allow GKE to access the KMS
+  binding {
+    role = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+
+    members = [
+      "serviceAccount:service-${data.google_project.project.project_id}@container-engine-robot.iam.gserviceaccount.com"
+    ]
+  }
+}
