@@ -26,3 +26,8 @@ output "service_account_iam_email" {
     local.service_account_email == null ? "" : local.service_account_email
   )
 }
+
+output "labels" {
+  description = "Kubernetes node labels can be used in node selectors to control how workloads are scheduled to your nodes."
+  value =  google_container_node_pool.nodepool.node_config.0.labels
+}

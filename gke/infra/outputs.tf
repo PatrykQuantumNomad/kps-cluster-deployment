@@ -1,0 +1,36 @@
+/**
+ * Outputs for GKE cluster deployment.
+ *
+ * Copyright 2023 Translucent Computing Inc.
+ */
+
+output "id" {
+  description = "Fully qualified cluster id."
+  value       = module.cluster.id
+}
+
+output "name" {
+  description = "Cluster name."
+  value       = module.cluster.name
+}
+
+output "self_link" {
+  description = "Cluster self link."
+  sensitive   = true
+  value       = module.cluster.self_link
+}
+
+output "workload_identity_pool" {
+  description = "Workload identity pool."
+  value       =  module.cluster.workload_identity_pool
+}
+
+output "node_pools" {
+  description = "Node pools created in the cluster"
+  value = {
+    for k, v in module.nodepools : k => {
+        "id"=v.id
+        "labels"=v.labels
+      }
+  }
+}
