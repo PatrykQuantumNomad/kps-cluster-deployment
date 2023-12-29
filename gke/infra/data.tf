@@ -46,4 +46,14 @@ data "google_iam_policy" "default" {
       "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
     ]
   }
+
+  # Add default GKE Service agent role
+  binding {
+    role = "roles/container.serviceAgent"
+
+    members = [
+      "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
+    ]
+  }
+
 }
