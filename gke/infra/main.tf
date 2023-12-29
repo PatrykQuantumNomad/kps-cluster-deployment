@@ -110,8 +110,8 @@ module "cluster" {
   deletion_protection = var.deletion_protection
 }
 
-# Create nodepool for GKE, since default pool is deleted.
-module "common-nodepool" {
+# Create nodepools for GKE, since default pool is deleted.
+module "nodepools" {
   for_each = var.node_pools
 
   source         = "../../../../../../modules/gke_nodepool"
@@ -120,7 +120,7 @@ module "common-nodepool" {
   location       = var.location
   node_locations = var.node_locations
   name           = each.key
-  labels         = {"project"="kps", "environment"="${var.environment}"}
+  labels         = merge({"project"="kps", "environment"="${var.environment}"}, each.value.node_selector)
   gke_version    = each.value.gke_version
 
   node_count = {
