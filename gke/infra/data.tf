@@ -31,3 +31,6 @@ data "terraform_remote_state" "atlantis" {
     prefix = var.data_atlantis_bucket_prefix
   }
 }
+
+# Get project details
+data "google_project" "project" {}

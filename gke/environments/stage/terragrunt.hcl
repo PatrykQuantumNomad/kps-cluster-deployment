@@ -59,7 +59,7 @@ inputs = {
   deletion_protection        = false
   cluster_network_config = {
     master_cidr_block   = "172.16.0.32/28" # Default CDIR range for GKE master
-    pods_cidr_block     = "10.12.0.0/24" # CDIR for maxium 256 addresses, limited by max pods
+    pods_cidr_block     = "10.12.0.0/21" # CDIR for maxium 256 addresses, limited by max pods
     services_cidr_block = "10.14.0.0/25" # CDIR for maxium 128 Services
     master_authorized_cidr_blocks = {
       "pat" = "99.233.49.52/32"
@@ -97,8 +97,8 @@ inputs = {
 
   # define maintenance window
   maintenance_config =  {
-    start_time = "2023-12-27T06:00:00Z" # UTC-5
-    end_time = "2023-12-27T12:00:00Z" # 6h in length
+    start_time = "2023-12-28T05:00:00Z" # UTC-5
+    end_time = "2023-12-28T17:00:00Z" # 12h in length
     recurrence = "FREQ=WEEKLY;BYDAY=SA" # Only Saturday
   }
 }

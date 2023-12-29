@@ -4,6 +4,14 @@
  * Copyright 2023 Translucent Computing Inc.
  */
 
+# Update policies to allow GKE SA to access KMS
+resource "google_project_iam_binding" "gke_kms" {
+  project = var.project_id
+  role    =  "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+  members = [
+    "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
+  ]
+}
 
 # Create GKE cluster
 module "cluster" {
@@ -22,7 +30,7 @@ module "cluster" {
     network                  = data.terraform_remote_state.vpc.outputs.vpc_id
     subnetwork               = data.terraform_remote_state.vpc.outputs.vpc_subnet_ids["${var.region}/tc-tekstack-kps-${var.short_region}-${var.environment}-subnet"]
     master_ipv4_cidr_block   = var.cluster_network_config.master_cidr_block
-    secondary_range_names    = {
+    secondary_range_blocks    = {
       pods = var.cluster_network_config.pods_cidr_block
       services = var.cluster_network_config.services_cidr_block
     }
