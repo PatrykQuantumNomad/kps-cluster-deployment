@@ -141,5 +141,6 @@ variable "node_pools" {
     initial_node_count = number
     min_node_count     = number
     max_node_count     = number
+    node_selector      = map(string)
   }))
 }

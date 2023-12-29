@@ -22,7 +22,7 @@ output "endpoint" {
 }
 
 output "id" {
-  description = "FUlly qualified cluster id."
+  description = "Fully qualified cluster id."
   value       = google_container_cluster.cluster.id
 }
 
