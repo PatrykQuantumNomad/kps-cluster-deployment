@@ -59,8 +59,8 @@ inputs = {
   deletion_protection        = false
   cluster_network_config = {
     master_cidr_block   = "172.16.0.32/28" # Default CDIR range for GKE master
-    pods_cidr_block     = "10.12.0.0/21" # CDIR for maxium 256 addresses, limited by max pods
-    services_cidr_block = "10.14.0.0/25" # CDIR for maxium 128 Services
+    pods_cidr_name      = "gke-pods"
+    services_cidr_name  = "gke-services"
     master_authorized_cidr_blocks = {
       "pat" = "99.233.49.52/32"
     }
@@ -87,6 +87,7 @@ inputs = {
   # Create test backup for staging to backup all namespaces.
   backup_plans = {
     "backup-all-${local.environment}" = {
+        description = "Backing up all the resources in the cluster."
         region   = local.region
         schedule = "*/20 * * * *" # At every 20th minute
         retention_policy_days = 1

@@ -30,9 +30,9 @@ module "cluster" {
     network                  = data.terraform_remote_state.vpc.outputs.vpc_id
     subnetwork               = data.terraform_remote_state.vpc.outputs.vpc_subnet_ids["${var.region}/tc-tekstack-kps-${var.short_region}-${var.environment}-subnet"]
     master_ipv4_cidr_block   = var.cluster_network_config.master_cidr_block
-    secondary_range_blocks    = {
-      pods = var.cluster_network_config.pods_cidr_block
-      services = var.cluster_network_config.services_cidr_block
+    secondary_range_names    = {
+      pods =  var.cluster_network_config.pods_cidr_name
+      services =  var.cluster_network_config.services_cidr_name
     }
     master_authorized_ranges = merge({
       "atlantis-vm" = format("%s/32", data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"])

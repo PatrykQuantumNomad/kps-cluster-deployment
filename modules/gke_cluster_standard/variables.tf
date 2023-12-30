@@ -18,6 +18,7 @@ variable "backup_configs" {
       retention_policy_days             = optional(number)
       retention_policy_lock             = optional(bool, false)
       retention_policy_delete_lock_days = optional(number)
+      description                       = string
     })), {})
   })
   default  = {}

@@ -44,8 +44,8 @@ variable "cluster_name" {
 variable "cluster_network_config" {
   description = "Cluster network configuration."
   type = object({
-    pods_cidr_block               = string
-    services_cidr_block           = string
+    pods_cidr_name                = string
+    services_cidr_name            = string
     master_authorized_cidr_blocks = map(string)
     master_cidr_block             = string
   })
@@ -116,6 +116,7 @@ variable "backup_plans" {
       retention_policy_days             = optional(number)
       retention_policy_lock             = optional(bool, false)
       retention_policy_delete_lock_days = optional(number)
+      description                       = string
   }))
   default = {}
 }
