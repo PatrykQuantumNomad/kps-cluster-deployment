@@ -86,7 +86,7 @@ provider "google-beta" {
 }
 
 provider "kubernetes" {
-  host  = "https://$${data.google_container_cluster.cluster.endpoint}"
+  host  = "https://$${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
   token = data.google_service_account_access_token.default.access_token
   cluster_ca_certificate = base64decode(
     data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate,
