@@ -87,6 +87,7 @@ inputs = {
   # Create test backup for staging to backup all namespaces.
   backup_plans = {
     "backup-all-${local.environment}" = {
+        description = "Backing up all the resources in the cluster."
         region   = local.region
         schedule = "*/20 * * * *" # At every 20th minute
         retention_policy_days = 1
