@@ -1,0 +1,27 @@
+
+## DNS provider where the DNS records will be created.
+provider: google
+
+## Google configuration
+google:
+  batchChangeSize: 1000
+  zoneVisibility: "private"
+
+## DNS configuration
+domainFilters:
+  - tekstackapps.com.
+zoneNameFilters:
+  - "tekstackapps"
+policy: upsert-only
+registry: "txt"
+txtPrefix: "kps-external-dns"
+txtOwnerId: "kubert"
+
+# Logging
+interval: "1m"
+logLevel: info
+logFormat: json
+
+## Prometheus Exporter / Metrics: TODO: enable after Prometheus deployment
+metrics:
+  enabled: false

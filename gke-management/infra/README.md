@@ -16,6 +16,12 @@
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| kubert\_ingress\_namespace | Kubert Namespace where Ingress tools are deployed. |
+| storageclass\_standard\_delete\_immediate | Storage class with pd-standard and delete police with immediate volume binding |
+| storageclass\_standard\_delete\_wait | Storage class with pd-standard and delete police with wait for first consumer volume binding |
+| storageclass\_standard\_retain\_immediate | Storage class with pd-standard and retain police with immediate volume binding |
+| storageclass\_standard\_retain\_wait | Storage class with pd-standard and retain police with wait for first consumer volume binding |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

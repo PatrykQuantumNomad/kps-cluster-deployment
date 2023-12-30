@@ -15,3 +15,7 @@ projects:
   dir: gke-management/environments/prod
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf"]
+- name: external-dns-prod
+  dir: external-dns/environments/prod
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
