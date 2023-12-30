@@ -162,6 +162,7 @@ module "cluster-1-nodepool-gpu-1" {
 | Name | Description |
 |------|-------------|
 | id | Fully qualified nodepool id. |
+| labels | Kubernetes node labels can be used in node selectors to control how workloads are scheduled to your nodes. |
 | name | Nodepool name. |
 | service\_account\_email | Service account email. |
 | service\_account\_iam\_email | Service account email. |

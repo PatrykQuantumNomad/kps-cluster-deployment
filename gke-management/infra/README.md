@@ -1,0 +1,21 @@
+<!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| cluster\_location | Cluster zone or region. | `string` | n/a | yes |
+| cluster\_name | Cluster name. | `string` | n/a | yes |
+| environment | The deployment environment. | `string` | n/a | yes |
+| gke\_storageclass\_standard\_delete\_immediate | Stroage class for pd-standard that is deleted with immediate binding. | `string` | n/a | yes |
+| gke\_storageclass\_standard\_delete\_wait | Stroage class for pd-standard that deleted with wait for first consumer binding. | `string` | n/a | yes |
+| gke\_storageclass\_standard\_retain\_immediate | Stroage class for pd-standard that is retained and not deleted with immediate binding. | `string` | n/a | yes |
+| gke\_storageclass\_standard\_retain\_wait | Stroage class for pd-standard that is retained and not deleted with wait for first consumer binding. | `string` | n/a | yes |
+| impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| kubert\_ingress\_namespace | kubert namespace that contains the ingress tools. | `string` | n/a | yes |
+| project\_id | Project ID. | `string` | n/a | yes |
+
+## Outputs
+
+No outputs.
+
+<!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

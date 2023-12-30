@@ -46,4 +46,7 @@ inputs = {
   gke_storageclass_standard_delete_immediate = "kubert-standard-delete-immediate"
   gke_storageclass_standard_delete_wait      = "kubert-standard-delete-wait"
 
+  # Namespaces
+  kubert_ingress_namespace = "kubert-ingress"
+
 }
