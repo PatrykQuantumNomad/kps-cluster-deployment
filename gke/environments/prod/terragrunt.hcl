@@ -60,8 +60,8 @@ inputs = {
   deletion_protection        = false
   cluster_network_config = {
     master_cidr_block   = "172.16.0.32/28" # Default CDIR range for GKE master
-    pods_cidr_block     = "10.12.0.0/21" # CDIR for maxium 256 addresses, limited by max pods
-    services_cidr_block = "10.14.0.0/25" # CDIR for maxium 128 Services
+    pods_cidr_name      = "10.12.0.0/21" # CDIR for maxium 256 addresses, limited by max pods
+    services_cidr_name  = "10.14.0.0/25" # CDIR for maxium 128 Services
     master_authorized_cidr_blocks = {
       "pat" = "99.233.49.52/32"
     }
