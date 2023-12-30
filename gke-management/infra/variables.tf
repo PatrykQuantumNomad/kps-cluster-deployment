@@ -1,0 +1,56 @@
+/**
+ * Variables for GKE cluster management.
+ *
+ * Copyright 2023 Translucent Computing Inc.
+ */
+
+
+variable "impersonate_account" {
+  type        = string
+  description = "The service account that TF used for Google provider."
+}
+
+variable "environment" {
+  description = "The deployment environment."
+  type        = string
+}
+
+variable "project_id" {
+  description = "Project ID."
+  type        = string
+}
+
+variable "cluster_name" {
+  description = "Cluster name."
+  type        = string
+}
+
+variable "cluster_location" {
+  description = "Cluster zone or region."
+  type        = string
+}
+
+
+#####################################
+# Create GKE Storage Class - Variables
+#####################################
+
+variable "gke_storageclass_standard_retain_immediate" {
+  type        = string
+  description = "Stroage class for pd-standard that is retained and not deleted with immediate binding."
+}
+
+variable "gke_storageclass_standard_retain_wait" {
+  type        = string
+  description = "Stroage class for pd-standard that is retained and not deleted with wait for first consumer binding."
+}
+
+variable "gke_storageclass_standard_delete_immediate" {
+  type        = string
+  description = "Stroage class for pd-standard that is deleted with immediate binding."
+}
+
+variable "gke_storageclass_standard_delete_wait" {
+  type        = string
+  description = "Stroage class for pd-standard that deleted with wait for first consumer binding."
+}

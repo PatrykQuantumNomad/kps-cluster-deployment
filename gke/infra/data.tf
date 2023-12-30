@@ -23,7 +23,7 @@ data "terraform_remote_state" "kms" {
   }
 }
 
-# Retrieve KMS from TF state
+# Retrieve Atlantis from TF state
 data "terraform_remote_state" "atlantis" {
   backend = "gcs"
   config = {

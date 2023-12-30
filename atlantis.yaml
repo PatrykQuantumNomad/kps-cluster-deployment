@@ -1,9 +1,13 @@
 version: 3
 automerge: true
-parallel_plan: false
+parallel_plan: true
 parallel_apply: false
 projects:
 - name: gke-stage
   dir: gke/environments/stage
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf"]
+- name: gke-man-stage
+  dir: gke-management/environments/stage
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf"]
