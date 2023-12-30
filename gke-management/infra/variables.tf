@@ -54,3 +54,8 @@ variable "gke_storageclass_standard_delete_wait" {
   type        = string
   description = "Stroage class for pd-standard that deleted with wait for first consumer binding."
 }
+
+variable "kubert_ingress_namespace" {
+  description = "kubert namespace that contains the ingress tools."
+  type        = string
+}
