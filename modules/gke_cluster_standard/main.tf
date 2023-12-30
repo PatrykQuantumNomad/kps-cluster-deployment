@@ -459,7 +459,8 @@ resource "google_gke_backup_backup_plan" "backup_plan" {
     ? var.backup_configs.backup_plans
     : {}
   )
-  name     = each.key
+  name        = each.key
+  description = each.value.description
   cluster  = google_container_cluster.cluster.id
   location = each.value.region
   project  = var.project_id

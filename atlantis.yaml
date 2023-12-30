@@ -7,6 +7,10 @@ projects:
   dir: gke/environments/stage
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf"]
+- name: gke-prod
+  dir: gke/environments/prod
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf"]
 - name: gke-man-stage
   dir: gke-management/environments/stage
   autoplan:

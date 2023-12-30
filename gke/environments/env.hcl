@@ -9,6 +9,8 @@ locals {
   short_region="na-ne2"
   zone1="northamerica-northeast2-a"
   short_zone1="na-ne2-a"
+  zone2="northamerica-northeast2-b"
+  short_zone1="na-ne2-b"
 
   # Service Account to be impersonated
   service_account="tc-tekstack-kps-priv-gke-sa@tcinc-dev.iam.gserviceaccount.com"
