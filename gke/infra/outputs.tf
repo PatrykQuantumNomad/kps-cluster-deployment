@@ -20,6 +20,11 @@ output "self_link" {
   value       = module.cluster.self_link
 }
 
+output "location" {
+  description = "Cluster location."
+  value       =  module.cluster.location
+}
+
 output "workload_identity_pool" {
   description = "Workload identity pool."
   value       =  module.cluster.workload_identity_pool

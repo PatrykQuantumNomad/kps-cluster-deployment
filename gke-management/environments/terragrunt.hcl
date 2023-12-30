@@ -54,7 +54,7 @@ terraform {
       version = "${local.provider_google_version}"
     }
     google-beta = {
-      source = "hashicorp/kubernetes"
+      source = "hashicorp/google-beta"
       version = "${local.provider_google_version}"
     }
     kubernetes = {
@@ -86,10 +86,10 @@ provider "google-beta" {
 }
 
 provider "kubernetes" {
-  host  = "https://${data.google_container_cluster.my_cluster.endpoint}"
+  host  = "https://$${data.google_container_cluster.cluster.endpoint}"
   token = data.google_service_account_access_token.default.access_token
   cluster_ca_certificate = base64decode(
-    data.google_container_cluster.my_cluster.master_auth[0].cluster_ca_certificate,
+    data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate,
   )
 }
 EOF

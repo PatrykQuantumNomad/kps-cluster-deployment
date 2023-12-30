@@ -79,6 +79,7 @@ inputs = {
       min_node_count     = 1
       max_node_count     = 3
       node_selector      = {"node"="common"}
+      node_locations     = [local.zone1]
     }
   }
 

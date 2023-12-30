@@ -118,7 +118,7 @@ module "nodepools" {
   project_id     = var.project_id
   cluster_name   = module.cluster.name
   location       = var.location
-  node_locations = var.node_locations
+  node_locations = each.value.node_locations
   name           = each.key
   labels         = merge({"project"="kps", "environment"="${var.environment}"}, each.value.node_selector)
   gke_version    = each.value.gke_version
