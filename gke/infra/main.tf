@@ -8,7 +8,7 @@
 resource "google_kms_key_ring_iam_binding" "gke_kms" {
   key_ring_id = data.terraform_remote_state.kms.outputs.key_ids["tc-tekstack-na-ne2-gke-encrypt-key"]
   role        = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  members     = "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
+  members     = ["serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"]
 }
 
 
