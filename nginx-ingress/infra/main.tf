@@ -20,6 +20,9 @@ resource "helm_release" "nginx_ingress_controller" {
   # increase timeout a bit
   timeout          = 600
 
+  # recreate if needed
+  force_update     = true
+
   # helm values
   values = [
     "${file("values.yaml")}",
