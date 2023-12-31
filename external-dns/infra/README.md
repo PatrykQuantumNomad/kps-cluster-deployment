@@ -17,6 +17,9 @@
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| dns\_secret\_key\_name | Name of Kubernetes secret key name where Google SA is stored that allows access to Cloud DNS |
+| dns\_secret\_name | Name of Kubernetes secret where Google SA is stored that allows access to Cloud DNS |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
