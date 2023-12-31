@@ -5,17 +5,6 @@ config:
   use-forwarded-headers: "true"
   use-gzip: "true"
   use-http2: "true"
-  http-snippet: |
-    map $geoip2_country_code $allowed_country {
-      default no;
-      '' yes;
-      CA yes;
-      US yes;
-    }
-  server-snippet: |
-    if ($allowed_country = no) {
-      return 444;
-    }
 extraArgs:
   maxmind-edition-ids: "GeoLite2-ASN,GeoLite2-City,GeoLite2-Country"
 replicaCount: 2
