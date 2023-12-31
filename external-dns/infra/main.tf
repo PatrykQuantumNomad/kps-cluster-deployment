@@ -31,14 +31,14 @@ resource "kubernetes_secret" "sa" {
 }
 
 # Deploy External DNS chart
-resource "helm_release" "external-dns" {
+resource "helm_release" "external_dns" {
   depends_on       = [kubernetes_secret.sa]
-  name             = "external-dns"
   repository       = "oci://registry-1.docker.io/bitnamicharts"
-  chart            = var.chart_release_name
+  chart            = "external-dns"
+
+  name             = var.chart_release_name
   version          = var.chart_version
   namespace        = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
-  create_namespace = false
 
   # helm values
   values = [
