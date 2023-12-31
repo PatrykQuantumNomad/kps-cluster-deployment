@@ -1,0 +1,42 @@
+config:
+  use-geoip2: "true"
+  use-geoip: "true"
+  enable-real-ip: "true"
+  use-forwarded-headers: "true"
+  use-gzip: "true"
+  use-http2: "true"
+extraArgs:
+  maxmind-edition-ids: "GeoLite2-ASN,GeoLite2-City,GeoLite2-Country"
+replicaCount: 2
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: failure-domain.beta.kubernetes.io/zone
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/instance: ingress-nginx-internal
+
+## Default 404 backend
+defaultBackend:
+  enabled: true
+  serverBlockConfig: |-
+    location /healthz {
+      return 200;
+    }
+
+    location / {
+      return 404;
+    }
+  replicaCount: 1
+
+## Controller Autoscaling configuration
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPU: ""
+  targetMemory: ""
+
+## Prometheus exporter parameters
+metrics:
+  enabled: false

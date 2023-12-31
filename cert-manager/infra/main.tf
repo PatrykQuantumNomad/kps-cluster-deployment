@@ -1,5 +1,5 @@
 /**
- * Main rsources for Cert Manager.
+ * Main resources for Cert Manager.
  *
  * Copyright 2023 Translucent Computing Inc.
  */
