@@ -1,0 +1,32 @@
+# Set the verbosity of cert-manager. Range of 0 - 6 with 6 being the most verbose.
+logLevel: 2
+
+# Install cert-manager CRDs
+installCRDs: true
+
+# Number of cert-manager replicas
+replicaCount: 1
+
+# Controller deployment parameters
+controller:
+  replicaCount: 1
+
+# Webhook deployment parameters
+webhook:
+  # Webhook can horizontally scale
+  replicaCount: 2
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/component: webhook
+
+# CAInjector deployment parameters
+cainjector:
+  replicaCount: 1
+
+# Metrics Parameters
+metrics:
+  enabled: false

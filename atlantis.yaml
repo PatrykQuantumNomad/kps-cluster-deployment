@@ -19,3 +19,7 @@ projects:
   dir: external-dns/environments/prod
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
+- name: cert-manager-prod
+  dir: cert-manager/environments/prod
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
