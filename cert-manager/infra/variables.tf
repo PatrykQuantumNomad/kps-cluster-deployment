@@ -1,5 +1,5 @@
 /**
- * Variables for External DNS.
+ * Variables for Cert Manager.
  *
  * Copyright 2023 Translucent Computing Inc.
  */
