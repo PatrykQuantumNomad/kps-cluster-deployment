@@ -5,7 +5,7 @@
  */
 
 # Deploy Cert manager chart
-resource "helm_release" "external-dns" {
+resource "helm_release" "cert_manager" {
   repository       = "oci://registry-1.docker.io/bitnamicharts"
   chart            = "cert-manager"
 
