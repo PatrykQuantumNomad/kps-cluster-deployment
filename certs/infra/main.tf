@@ -11,7 +11,6 @@ resource "kubernetes_manifest" "selfsigned_cluster_issuer" {
     "kind" = "ClusterIssuer"
     "metadata" = {
       "name" = var.cluster_issuer_selfsigned_name
-      "namespace" = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
     }
     "spec" = {
       "selfSigned" = {}
@@ -26,7 +25,6 @@ resource "kubernetes_manifest" "letsencrypt_prod_cluster_issuer" {
     "kind" = "ClusterIssuer"
     "metadata" = {
       "name" = var.cluster_issuer_letsencrypt_prod_name
-      "namespace" = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
     }
     "spec" = {
       "acme" = {
@@ -60,7 +58,6 @@ resource "kubernetes_manifest" "letsencrypt_stage_cluster_issuer" {
     "kind" = "ClusterIssuer"
     "metadata" = {
       "name" = var.cluster_issuer_letsencrypt_stage_name
-      "namespace" = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
     }
     "spec" = {
       "acme" = {
