@@ -5,7 +5,7 @@
  */
 
 # Create selfsigned cluster issuer
-resource "kubectl_manifest" "selfsigned_cluster_issuer" {
+resource "kubernetes_manifest" "selfsigned_cluster_issuer" {
   manifest = {
     "apiVersion" = "cert-manager.io/v1"
     "kind" = "ClusterIssuer"
@@ -20,7 +20,7 @@ resource "kubectl_manifest" "selfsigned_cluster_issuer" {
 }
 
 # Create letsencrypt prod cluster issuer
-resource "kubectl_manifest" "letsencrypt_prod_cluster_issuer" {
+resource "kubernetes_manifest" "letsencrypt_prod_cluster_issuer" {
   manifest = {
     "apiVersion" = "cert-manager.io/v1"
     "kind" = "ClusterIssuer"
@@ -54,7 +54,7 @@ resource "kubectl_manifest" "letsencrypt_prod_cluster_issuer" {
 }
 
 # Create letsencrypt stage cluster issuer
-resource "kubectl_manifest" "letsencrypt_stage_cluster_issuer" {
+resource "kubernetes_manifest" "letsencrypt_stage_cluster_issuer" {
   manifest = {
     "apiVersion" = "cert-manager.io/v1"
     "kind" = "ClusterIssuer"
