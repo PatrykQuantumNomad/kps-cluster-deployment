@@ -10,7 +10,6 @@ config:
       default no;
       '' yes;
       CA yes;
-      BR yes;
       US yes;
     }
   server-snippet: |
