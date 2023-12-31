@@ -40,6 +40,16 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_external_dns_bucket" {
+  description = "TF state GCS bucket for External DNS"
+  type        = string
+}
+
+variable "data_external_dns_bucket_prefix" {
+  description = "Folder for the GCS bucket for External DNS"
+  type        = string
+}
+
 variable "cluster_issuer_selfsigned_name" {
   type        = string
   description = "Name of the selfsigned clusterissuer"

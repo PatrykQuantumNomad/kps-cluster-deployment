@@ -44,6 +44,10 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
+  # TF state for External DNS
+  data_external_dns_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_external_dns_bucket_prefix = "gke/ingress/external_dns/${local.environment}"
+
   acme_email = "devops-crew@translucentcomputing.com"
 
   cluster_issuer_selfsigned_name        = "selfsigned-cluster-issuer"

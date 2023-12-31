@@ -11,6 +11,8 @@
 | cluster\_issuer\_selfsigned\_name | Name of the selfsigned clusterissuer | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
+| data\_external\_dns\_bucket | TF state GCS bucket for External DNS | `string` | n/a | yes |
+| data\_external\_dns\_bucket\_prefix | Folder for the GCS bucket for External DNS | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
