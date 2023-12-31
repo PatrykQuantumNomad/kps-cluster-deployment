@@ -26,3 +26,12 @@ data "terraform_remote_state" "gke_man" {
     prefix = var.data_gke_man_bucket_prefix
   }
 }
+
+# Retrieve External DNS from TF state
+data "terraform_remote_state" "external_dns" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_external_dns_bucket
+    prefix = var.data_external_dns_bucket_prefix
+  }
+}
