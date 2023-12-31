@@ -17,6 +17,9 @@ resource "helm_release" "nginx_ingress_controller" {
   version          = var.chart_version
   namespace        = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
 
+  # increase timeout a bit
+  timeout          = 600
+
   # helm values
   values = [
     "${file("values.yaml")}",
