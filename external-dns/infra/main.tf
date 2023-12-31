@@ -1,11 +1,12 @@
 /**
- * Main rsources for External DNS.
+ * Main resources for External DNS.
  *
  * Copyright 2023 Translucent Computing Inc.
  */
 
 locals {
   external_dns_secret_name = "external-dns-sa"
+  external_dns_secert_key_name = "credentials.json"
 }
 
 # Create service account for Cloud DNS access
@@ -26,7 +27,7 @@ resource "kubernetes_secret" "sa" {
     namespace = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
   }
   data = {
-    "credentials.json" = base64decode(module.dns_sa.key.private_key)
+    "${local.external_dns_secert_key_name}" = base64decode(module.dns_sa.key.private_key)
   }
 }
 

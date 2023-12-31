@@ -1,5 +1,5 @@
 /**
- * Data resources for External DNS.
+ * Data resources for  Cert Manager.
  *
  * Copyright 2023 Translucent Computing Inc.
  */
