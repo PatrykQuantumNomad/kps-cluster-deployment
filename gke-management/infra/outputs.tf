@@ -32,5 +32,5 @@ output "kubert_ingress_namespace" {
 
 output "kubert_security_namespace" {
   description = "Kubert Namespace where security tools are deployed."
-  value = var.kubert_ingress_namespace
+  value = var.kubert_security_namespace
 }
