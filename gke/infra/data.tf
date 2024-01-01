@@ -34,3 +34,12 @@ data "terraform_remote_state" "atlantis" {
 
 # Get project details
 data "google_project" "project" {}
+
+# Retrieve Bastion Host from TF state
+data "terraform_remote_state" "bastion" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_bastion_bucket
+    prefix = var.data_bastion_bucket_prefix
+  }
+}

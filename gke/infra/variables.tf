@@ -61,6 +61,16 @@ variable "data_vpc_bucket_prefix" {
   type        = string
 }
 
+variable "data_bastion_bucket" {
+  description = "The GCS bucket where the Bastion host configuration is stored."
+  type        = string
+}
+
+variable "data_bastion_bucket_prefix" {
+  description = "The GCS bucket prefix where the Bastion host configuration is stored."
+  type        = string
+}
+
 variable "data_kms_bucket" {
   description = "The GCS bucket where the KMS configuration is stored."
   type        = string
