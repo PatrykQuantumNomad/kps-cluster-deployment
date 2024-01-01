@@ -30,10 +30,7 @@ variable "cluster_location" {
   type        = string
 }
 
-
-#####################################
-# Create GKE Storage Class - Variables
-#####################################
+# GKE Storage Classes
 
 variable "gke_storageclass_standard_retain_immediate" {
   type        = string
@@ -55,7 +52,15 @@ variable "gke_storageclass_standard_delete_wait" {
   description = "Stroage class for pd-standard that deleted with wait for first consumer binding."
 }
 
+
+## Namespaces
+
 variable "kubert_ingress_namespace" {
-  description = "kubert namespace that contains the ingress tools."
+  description = "Kubert namespace that contains the ingress tools."
+  type        = string
+}
+
+variable "kubert_security_namespace" {
+  description = "Kubert namespace that contains the security tools"
   type        = string
 }

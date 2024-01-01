@@ -4,10 +4,7 @@
  * Copyright 2023 Translucent Computing Inc.
  */
 
-output "kubert_ingress_namespace" {
-  description = "Kubert Namespace where Ingress tools are deployed."
-  value = var.kubert_ingress_namespace
-}
+# Storage classes
 
 output "storageclass_standard_retain_immediate" {
   value       = var.gke_storageclass_standard_retain_immediate
@@ -24,4 +21,16 @@ output "storageclass_standard_delete_immediate" {
 output "storageclass_standard_delete_wait" {
   value       = var.gke_storageclass_standard_delete_wait
   description = "Storage class with pd-standard and delete police with wait for first consumer volume binding"
+}
+
+# Namespaces
+
+output "kubert_ingress_namespace" {
+  description = "Kubert Namespace where ingress tools are deployed."
+  value = var.kubert_ingress_namespace
+}
+
+output "kubert_security_namespace" {
+  description = "Kubert Namespace where security tools are deployed."
+  value = var.kubert_ingress_namespace
 }

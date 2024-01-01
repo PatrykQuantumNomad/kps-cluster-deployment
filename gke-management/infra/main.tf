@@ -13,3 +13,13 @@ resource "kubernetes_namespace" "kubert_ingress" {
       prevent_destroy = true
   }
 }
+
+resource "kubernetes_namespace" "kubert_security" {
+  metadata {
+    name = var.kubert_security_namespace
+  }
+
+  lifecycle {
+      prevent_destroy = true
+  }
+}
