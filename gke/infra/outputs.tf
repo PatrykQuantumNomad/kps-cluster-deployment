@@ -39,3 +39,8 @@ output "node_pools" {
       }
   }
 }
+
+output "get_credentials" {
+  description = "GKE get-credentials command"
+  value       = format("gcloud container clusters get-credentials --project %s --zone %s --internal-ip %s", var.project_id, var.location, module.cluster.name)
+}

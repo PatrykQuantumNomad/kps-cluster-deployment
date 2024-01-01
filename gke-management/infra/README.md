@@ -11,14 +11,16 @@
 | gke\_storageclass\_standard\_retain\_immediate | Stroage class for pd-standard that is retained and not deleted with immediate binding. | `string` | n/a | yes |
 | gke\_storageclass\_standard\_retain\_wait | Stroage class for pd-standard that is retained and not deleted with wait for first consumer binding. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
-| kubert\_ingress\_namespace | kubert namespace that contains the ingress tools. | `string` | n/a | yes |
+| kubert\_ingress\_namespace | Kubert namespace that contains the ingress tools. | `string` | n/a | yes |
+| kubert\_security\_namespace | Kubert namespace that contains the security tools | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| kubert\_ingress\_namespace | Kubert Namespace where Ingress tools are deployed. |
+| kubert\_ingress\_namespace | Kubert Namespace where ingress tools are deployed. |
+| kubert\_security\_namespace | Kubert Namespace where security tools are deployed. |
 | storageclass\_standard\_delete\_immediate | Storage class with pd-standard and delete police with immediate volume binding |
 | storageclass\_standard\_delete\_wait | Storage class with pd-standard and delete police with wait for first consumer volume binding |
 | storageclass\_standard\_retain\_immediate | Storage class with pd-standard and retain police with immediate volume binding |

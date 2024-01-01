@@ -31,6 +31,7 @@
 
 | Name | Description |
 |------|-------------|
+| get\_credentials | GKE get-credentials command |
 | id | Fully qualified cluster id. |
 | location | Cluster location. |
 | name | Cluster name. |
