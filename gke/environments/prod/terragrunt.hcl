@@ -49,6 +49,10 @@ inputs = {
   data_atlantis_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_atlantis_bucket_prefix = "atlantis/prod" # use prod atlantis for deployments
 
+  # Bastion Host TF state config
+  data_bastion_bucket         = "tc-tekstack-kps-terraform-state-bucket"
+  data_bastion_bucket_prefix  = "bastion/prod"
+
   # Multi-zonal deployment
   location            = local.zone1 # Deploy the master in a zone
   node_locations      = [local.zone2] # Single zone for stage
@@ -62,9 +66,7 @@ inputs = {
     master_cidr_block   = "172.16.0.32/28" # Default CDIR range for GKE master
     pods_cidr_name      = "gke-pods"
     services_cidr_name  = "gke-services"
-    master_authorized_cidr_blocks = {
-      "pat" = "99.233.49.52/32"
-    }
+    master_authorized_cidr_blocks = {}
   }
 
   # Node pools

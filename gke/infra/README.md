@@ -8,6 +8,8 @@
 | cluster\_network\_config | Cluster network configuration. | <pre>object({<br>    pods_cidr_name                = string<br>    services_cidr_name            = string<br>    master_authorized_cidr_blocks = map(string)<br>    master_cidr_block             = string<br>  })</pre> | n/a | yes |
 | data\_atlantis\_bucket | The GCS bucket where the Atlantis configuration is stored. | `string` | n/a | yes |
 | data\_atlantis\_bucket\_prefix | The GCS bucket prefix where the Atlantis configuration is stored. | `string` | n/a | yes |
+| data\_bastion\_bucket | The GCS bucket where the Bastion host configuration is stored. | `string` | n/a | yes |
+| data\_bastion\_bucket\_prefix | The GCS bucket prefix where the Bastion host configuration is stored. | `string` | n/a | yes |
 | data\_kms\_bucket | The GCS bucket where the KMS configuration is stored. | `string` | n/a | yes |
 | data\_kms\_bucket\_prefix | The GCS bucket prefix where the KMS configuration is stored. | `string` | n/a | yes |
 | data\_vpc\_bucket | The GCS bucket where the VPC configuration is stored. | `string` | n/a | yes |
