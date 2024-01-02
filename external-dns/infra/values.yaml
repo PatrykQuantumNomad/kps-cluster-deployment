@@ -10,8 +10,8 @@ google:
 ## DNS configuration
 domainFilters:
   - tekstackapps.com.
-zoneNameFilters:
-  - "tekstackapps"
+zoneIdFilters:
+  - "3456402189660103841"
 policy: upsert-only
 registry: "txt"
 txtPrefix: "kps-external-dns"
