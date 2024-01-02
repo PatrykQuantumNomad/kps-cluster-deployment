@@ -46,6 +46,10 @@ locals {
       effect = "NO_EXECUTE"
     }
   })
+
+  iams = ( var.service_account.create
+    ? ["roles/logging.logWriter","roles/monitoring.admin"]
+    : [])
 }
 
 resource "google_service_account" "service_account" {
@@ -57,6 +61,13 @@ resource "google_service_account" "service_account" {
     : "${var.name}"
   )
   display_name = "Terraform GKE ${var.cluster_name} ${var.name}."
+}
+
+resource "google_project_iam_member" "project-roles" {
+  for_each = toset(local.iams)
+  project = var.project_id
+  role    = each.key
+  member  = "serviceAccount:${local.service_account_email}"
 }
 
 resource "google_container_node_pool" "nodepool" {
