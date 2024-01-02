@@ -94,9 +94,9 @@ module "cluster" {
   logging_config = {
     enable_system_logs             = true
     enable_workloads_logs          = true
-    enable_api_server_logs         = false
-    enable_controller_manager_logs = false
-    enable_scheduler_logs          = false
+    enable_api_server_logs         = true
+    enable_controller_manager_logs = true
+    enable_scheduler_logs          = true
   }
 
   monitoring_config = {
@@ -104,6 +104,11 @@ module "cluster" {
     enable_api_server_metrics         = true
     enable_controller_manager_metrics = true
     enable_scheduler_metrics          = true
+    enable_daemonset_metrics          = false
+    enable_deployment_metrics         = false
+    enable_hpa_metrics                = false
+    enable_statefulset_metrics        = false
+    enable_storage_metrics            = false
     enable_managed_prometheus         = false
   }
 
