@@ -5,13 +5,13 @@ provider: google
 ## Google configuration
 google:
   batchChangeSize: 1000
-  zoneVisibility: "private"
+  zoneVisibility: "public"
 
 ## DNS configuration
 domainFilters:
   - tekstackapps.com.
-zoneIdFilters:
-  - "3456402189660103841"
+zoneNameFilters:
+  - "tekstackapps"
 policy: upsert-only
 registry: "txt"
 txtPrefix: "kps-external-dns"
