@@ -5,12 +5,11 @@
  */
 
 # Update policies to allow GKE SA to access KMS
-resource "google_kms_key_ring_iam_binding" "gke_kms" {
+resource "google_kms_key_ring_iam_member" "kms" {
   key_ring_id = data.terraform_remote_state.kms.outputs.keyring.id
   role        = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  members     = ["serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"]
+  member      = "serviceAccount:service-${data.google_project.project.number}@container-engine-robot.iam.gserviceaccount.com"
 }
-
 
 # Create GKE cluster
 module "cluster" {
