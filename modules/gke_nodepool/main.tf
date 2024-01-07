@@ -48,7 +48,7 @@ locals {
   })
 
   iams = ( var.service_account.create
-    ? ["roles/logging.logWriter","roles/monitoring.admin"]
+    ? ["roles/logging.logWriter","roles/monitoring.admin","roles/artifactregistry.reader"]
     : [])
 }
 
