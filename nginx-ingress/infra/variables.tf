@@ -91,3 +91,13 @@ variable "data_vpc_bucket_prefix" {
   description = "The GCS bucket prefix where the VPC configuration is stored."
   type        = string
 }
+
+variable "ingress_class_resource_name" {
+  description = "Name of the ingress class resource to be used with Ingress manifest."
+  type        = string
+}
+
+variable "ingress_class_resource_controller_class" {
+  description = "Controller class for the ingress class resource."
+  type        = string
+}

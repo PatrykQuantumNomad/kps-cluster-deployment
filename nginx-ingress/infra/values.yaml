@@ -16,6 +16,12 @@ topologySpreadConstraints:
       matchLabels:
         app.kubernetes.io/instance: ingress-nginx-internal
 
+watchIngressWithoutClass: false
+ingressClassResource:
+  enabled: true
+  default: false
+  parameters: {}
+
 ## Default 404 backend
 defaultBackend:
   enabled: true

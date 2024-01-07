@@ -41,4 +41,14 @@ resource "helm_release" "nginx_ingress_controller" {
     name  = "service.loadBalancerIP"
     value = data.terraform_remote_state.vpc.outputs.gke_ingress_ip.address
   }
+
+  # Ingress class
+  set {
+    name = "ingressClassResource.name"
+    value = var.ingress_class_resource_name
+  }
+  set {
+    name = "ingressClassResource.controllerClass"
+    value = var.ingress_class_resource_controller_class
+  }
 }

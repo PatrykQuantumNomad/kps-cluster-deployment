@@ -74,4 +74,6 @@ inputs = {
     }
   }
 
+  ingress_class_resource_name = "kubert-nginx"
+  ingress_class_resource_controller_class = "k8s.io/ingress-nginx-kubert"
 }
