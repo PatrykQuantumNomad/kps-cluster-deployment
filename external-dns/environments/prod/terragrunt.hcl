@@ -44,6 +44,10 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
+  # Ingress TF state config
+  data_ingress_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_ingress_bucket_prefix = "gke/ingress/nginx_ingress/${local.environment}"
+
   external_service_account_name = "tc-tekstack-kps-${local.environment}-dns-sa"
 
   chart_version = "6.28.6"

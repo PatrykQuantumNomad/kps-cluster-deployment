@@ -39,6 +39,16 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_ingress_bucket" {
+  description = "The GCS bucket where the Ingress configuration is stored."
+  type        = string
+}
+
+variable "data_ingress_bucket_prefix" {
+  description = "The GCS bucket prefix where the Ingress configuration is stored."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string

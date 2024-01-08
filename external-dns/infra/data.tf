@@ -26,3 +26,12 @@ data "terraform_remote_state" "gke_man" {
     prefix = var.data_gke_man_bucket_prefix
   }
 }
+
+# Retrieve Ingress from TF state
+data "terraform_remote_state" "ingress" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_ingress_bucket
+    prefix = var.data_ingress_bucket_prefix
+  }
+}

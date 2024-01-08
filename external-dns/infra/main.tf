@@ -58,4 +58,9 @@ resource "helm_release" "external_dns" {
     name  = "google.serviceAccountSecret"
     value = local.external_dns_secret_name
   }
+
+  set_list {
+    name = "ingressClassFilters"
+    value = [data.terraform_remote_state.ingress.outputs.ingress_class_name]
+  }
 }

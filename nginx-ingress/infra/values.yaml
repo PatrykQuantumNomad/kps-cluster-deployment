@@ -21,6 +21,8 @@ ingressClassResource:
   enabled: true
   default: false
   parameters: {}
+publishService:
+  enabled: true
 
 ## Default 404 backend
 defaultBackend:
