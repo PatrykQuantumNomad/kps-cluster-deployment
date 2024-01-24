@@ -59,7 +59,7 @@ inputs = {
 
   # Cluster properties
   cluster_name               = "tc-tekstack-kps-${local.environment}-cluster"
-  max_pods_per_node          = 20
+  max_pods_per_node          = 100
   gke_usage_metering_dataset = "dev_gke_cluster_metering"
   deletion_protection        = false
   cluster_network_config = {
@@ -78,9 +78,9 @@ inputs = {
       disk_type          = "pd-standard"
       image_type         = "UBUNTU_CONTAINERD"
       preemptible        = true
-      initial_node_count = 2
+      initial_node_count = 3
       min_node_count     = 1
-      max_node_count     = 4
+      max_node_count     = 16
       node_selector      = {"node"="common"}
       node_locations     = [local.zone1,local.zone2]
     }
@@ -92,8 +92,8 @@ inputs = {
     "backup-all-${local.environment}" = {
         description = "Backing up all the resources in the cluster."
         region   = local.region
-        schedule = "0 0 * * *" # At 00:00, once a day
-        retention_policy_days = 1
+        schedule = "0 0 * * 1,4"  # At 00:00 on Monday (1) and Thursday (4)
+        retention_policy_days = 4
         retention_policy_lock = false
         include_volume_data = true
         include_secrets = true
