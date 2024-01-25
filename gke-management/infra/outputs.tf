@@ -27,10 +27,20 @@ output "storageclass_standard_delete_wait" {
 
 output "kubert_ingress_namespace" {
   description = "Kubert Namespace where ingress tools are deployed."
-  value = var.kubert_ingress_namespace
+  value = kubernetes_namespace.kubert_ingress.metadata[0].name
 }
 
 output "kubert_security_namespace" {
   description = "Kubert Namespace where security tools are deployed."
-  value = var.kubert_security_namespace
+  value = kubernetes_namespace.kubert_security.metadata[0].name
+}
+
+output "kubert_sso_namespace" {
+  description = "Kubert Namespace where SSO tools are deployed."
+  value = kubernetes_namespace.kubert_sso.metadata[0].name
+}
+
+output "kubert_observability_namespace" {
+  description = "Kubert Namespace where observability tools are deployed."
+  value = kubernetes_namespace.kubert_observability.metadata[0].name
 }

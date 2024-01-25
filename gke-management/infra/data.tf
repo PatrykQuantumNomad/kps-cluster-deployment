@@ -17,3 +17,12 @@ data "google_container_cluster" "cluster" {
   name     = var.cluster_name
   location = var.cluster_location
 }
+
+# Retrieve Vault from TF state
+data "terraform_remote_state" "vault" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_vault_bucket
+    prefix = var.data_vault_bucket_prefix
+  }
+}

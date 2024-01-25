@@ -30,6 +30,16 @@ variable "cluster_location" {
   type        = string
 }
 
+variable "data_vault_bucket" {
+  description = "TF state GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault deployment."
+  type        = string
+}
+
 # GKE Storage Classes
 
 variable "gke_storageclass_standard_retain_immediate" {
@@ -62,5 +72,15 @@ variable "kubert_ingress_namespace" {
 
 variable "kubert_security_namespace" {
   description = "Kubert namespace that contains the security tools"
+  type        = string
+}
+
+variable "kubert_sso_namespace" {
+  description = "Kubert namespace that contains the SSO tools"
+  type        = string
+}
+
+variable "kubert_observability_namespace" {
+  description = "Kubert namespace that contains the observability tools"
   type        = string
 }

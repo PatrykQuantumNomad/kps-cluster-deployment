@@ -23,3 +23,37 @@ resource "kubernetes_namespace" "kubert_security" {
       prevent_destroy = true
   }
 }
+
+# Creating following namespace after Vault and Linkerd have been deployed
+
+resource "kubernetes_namespace" "kubert_sso" {
+  metadata {
+    name = var.kubert_sso_namespace
+
+    labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "linkerd.io/inject" = "enabled"
+    }
+  }
+
+  lifecycle {
+      prevent_destroy = true
+  }
+}
+
+resource "kubernetes_namespace" "kubert_observability" {
+  metadata {
+    name = var.kubert_observability_namespace
+
+    labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "linkerd.io/inject" = "enabled"
+    }
+  }
+
+  lifecycle {
+      prevent_destroy = true
+  }
+}

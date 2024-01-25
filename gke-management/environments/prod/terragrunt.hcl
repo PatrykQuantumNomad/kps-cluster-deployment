@@ -40,6 +40,10 @@ inputs = {
   cluster_name        = "tc-tekstack-kps-${local.environment}-cluster"
   cluster_location    = local.zone1
 
+  # Vault TF state config
+  data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+
   # Storage class
   gke_storageclass_standard_retain_immediate = "kubert-standard-retain-immediate"
   gke_storageclass_standard_retain_wait      = "kubert-standard-retain-wait"
@@ -47,7 +51,8 @@ inputs = {
   gke_storageclass_standard_delete_wait      = "kubert-standard-delete-wait"
 
   # Namespaces
-  kubert_ingress_namespace  = "kubert-ingress"
-  kubert_security_namespace = "kubert-security"
-
+  kubert_ingress_namespace       = "kubert-ingress"
+  kubert_security_namespace      = "kubert-security"
+  kubert_sso_namespace           = "kubert-sso"
+  kubert_observability_namespace = "kubert-observability"
 }
