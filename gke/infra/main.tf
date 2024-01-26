@@ -183,9 +183,10 @@ module "firewall" {
     allow-gke-control-plane = {
       description = "Allow control plane access to pods."
       targets     = ["kps-node"]
+      source_ranges = [var.cluster_network_config.master_cidr_block]
       rules = [{
         protocol = "tcp"
-        ports    = [15017, 9443]
+        ports    = [15017, 9443, 8443, 8089]
       }]
     }
   }
