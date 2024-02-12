@@ -33,6 +33,9 @@ resource "kubernetes_namespace" "kubert_sso" {
     labels = {
       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+    }
+
+    annotations = {
       "linkerd.io/inject" = "enabled"
     }
   }
@@ -49,6 +52,9 @@ resource "kubernetes_namespace" "kubert_observability" {
     labels = {
       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+    }
+
+    annotations = {
       "linkerd.io/inject" = "enabled"
     }
   }
