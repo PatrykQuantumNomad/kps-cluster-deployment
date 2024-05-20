@@ -44,3 +44,13 @@ output "kubert_observability_namespace" {
   description = "Kubert Namespace where observability tools are deployed."
   value = kubernetes_namespace.kubert_observability.metadata[0].name
 }
+
+output "observability_monitoring_namespace_matchlabel_key" {
+  value       = var.observability_namespace_selector_key
+  description = "Namespace matchlabel key for observability."
+}
+
+output "observability_monitoring_namespace_matchlabel_value" {
+  value       = var.observability_namespace_selector_value
+  description = "Namespace matchlabel value for observability."
+}

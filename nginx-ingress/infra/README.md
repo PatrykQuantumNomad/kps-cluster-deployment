@@ -14,12 +14,16 @@
 | data\_vpc\_bucket\_prefix | The GCS bucket prefix where the VPC configuration is stored. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| ingress\_class\_resource\_controller\_class | Controller class for the ingress class resource. | `string` | n/a | yes |
+| ingress\_class\_resource\_name | Name of the ingress class resource to be used with Ingress manifest. | `string` | n/a | yes |
 | maxmind\_license\_key\_secrete\_name | GCP secret manager name of the MaxMind license key | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | resources | Compute Resources required by the container. CPU/RAM requests/limits | <pre>object({<br>    requests = object({<br>      cpu    = string<br>      memory = string<br>    })<br>    limits = object({<br>      cpu    = string<br>      memory = string<br>    })<br>  })</pre> | n/a | yes |
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| ingress\_class\_name | IngressClass name for deployed Nginx ingress controller. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

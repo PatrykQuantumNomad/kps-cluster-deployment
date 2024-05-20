@@ -84,3 +84,13 @@ variable "kubert_observability_namespace" {
   description = "Kubert namespace that contains the observability tools"
   type        = string
 }
+
+variable "observability_namespace_selector_key" {
+  type        = string
+  description = "Observability key for match labels used for namespace selector"
+}
+
+variable "observability_namespace_selector_value" {
+  type        = string
+  description = "Observability value for match labels used for namespace selector"
+}

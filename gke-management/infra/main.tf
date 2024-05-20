@@ -7,6 +7,10 @@
 resource "kubernetes_namespace" "kubert_ingress" {
   metadata {
     name = var.kubert_ingress_namespace
+
+    labels = {
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
   }
 
   lifecycle {
@@ -17,6 +21,10 @@ resource "kubernetes_namespace" "kubert_ingress" {
 resource "kubernetes_namespace" "kubert_security" {
   metadata {
     name = var.kubert_security_namespace
+
+    labels = {
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
   }
 
   lifecycle {
@@ -33,6 +41,7 @@ resource "kubernetes_namespace" "kubert_sso" {
     labels = {
       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
     }
 
     annotations = {
@@ -52,6 +61,7 @@ resource "kubernetes_namespace" "kubert_observability" {
     labels = {
       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
     }
 
     annotations = {
