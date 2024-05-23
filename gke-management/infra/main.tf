@@ -73,3 +73,13 @@ resource "kubernetes_namespace" "kubert_observability" {
       prevent_destroy = true
   }
 }
+
+# Update kube-system labels
+module "kubectl" {
+  source                 = "../../../../../../modules/kubectl_wrapper"
+  cluster_name           = data.google_container_cluster.cluster.name
+  cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
+  kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+  always-apply           = true
+  command                = "kubectl label namespace kube-system ${var.observability_namespace_selector_key}=${var.observability_namespace_selector_value}"
+}
