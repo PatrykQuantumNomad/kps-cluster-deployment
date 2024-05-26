@@ -22,6 +22,8 @@ interval: "1m"
 logLevel: info
 logFormat: json
 
-## Prometheus Exporter / Metrics: TODO: enable after Prometheus deployment
+## Prometheus Exporter
 metrics:
-  enabled: false
+  enabled: true
+  serviceMonitor:
+    enabled: true

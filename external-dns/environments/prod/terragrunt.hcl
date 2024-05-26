@@ -48,6 +48,11 @@ inputs = {
   data_ingress_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_ingress_bucket_prefix = "gke/ingress/nginx_ingress/${local.environment}"
 
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
+
   external_service_account_name = "tc-tekstack-kps-${local.environment}-dns-sa"
 
   chart_version = "6.28.6"

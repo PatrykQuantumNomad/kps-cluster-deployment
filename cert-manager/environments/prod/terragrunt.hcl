@@ -44,7 +44,7 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
-  # Vault TF state config
+  # Prom stack TF state config
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
 

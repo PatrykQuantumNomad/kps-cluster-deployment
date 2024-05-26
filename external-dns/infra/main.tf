@@ -7,6 +7,8 @@
 locals {
   external_dns_secret_name = "external-dns-sa"
   external_dns_secert_key_name = "credentials.json"
+
+  namespace = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
 }
 
 # Create service account for Cloud DNS access
@@ -24,7 +26,7 @@ module "dns_sa" {
 resource "kubernetes_secret" "sa" {
   metadata {
     name      = local.external_dns_secret_name
-    namespace = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
+    namespace = local.namespace
   }
   data = {
     "${local.external_dns_secert_key_name}" = base64decode(module.dns_sa.key.private_key)
@@ -39,7 +41,7 @@ resource "helm_release" "external_dns" {
 
   name             = var.chart_release_name
   version          = var.chart_version
-  namespace        = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
+  namespace        = local.namespace
 
   # helm values
   values = [
@@ -62,5 +64,23 @@ resource "helm_release" "external_dns" {
   set_list {
     name = "ingressClassFilters"
     value = [data.terraform_remote_state.ingress.outputs.ingress_class_name]
+  }
+
+  set {
+    name = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  }
+}
+
+resource "kubernetes_config_map" "dashboards" {
+  metadata {
+    namespace = local.namespace
+    name = "external-dns-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "external-dsn.json" = file("${path.module}/dashboard/main.json")
   }
 }
