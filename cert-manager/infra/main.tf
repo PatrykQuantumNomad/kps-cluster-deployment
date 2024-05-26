@@ -49,3 +49,109 @@ resource "kubernetes_config_map" "dashboards" {
     "cert-manager.json" = file("${path.module}/dashboard/main.json")
   }
 }
+
+# Create Prometheus rule alerts
+resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
+  depends_on = [helm_release.cert_manager]
+  manifest = {
+    "apiVersion" = "monitoring.coreos.com/v1"
+    "kind" = "PrometheusRule"
+    "metadata" = {
+      "labels" = {
+        "${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}" = "${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value}"
+      }
+      "name" = "cert-manager-rules"
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "groups" = [
+          {
+            "name" = "cert-manager"
+            "rules" = [
+              {
+                "alert" = "CertManagerAbsent"
+                "expr" = "absent(up{job='cert-manager-controller-metrics'})"
+                "for" = "10m"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
+                },
+                "annotations" = {
+                  "summary" = "Cert Manager has disappeared from Prometheus service discovery."
+                  "description" = "New certificates will not be able to be minted, and existing ones can't be renewed until cert-manager is back."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagerabsent"
+                },
+              },{
+                "alert" = "CertificateExpiresWithin2Weeks"
+                "annotations" = {
+                  "description" = "The domain that this cert covers will be unavailable after {{ $value | humanizeDuration }}. Clients using endpoints that this cert protects will start to fail in {{ $value | humanizeDuration }}."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
+                  "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
+                }
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 1209600"
+                "for" = "0"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_info}"
+                }
+              },{
+                "alert" = "CertificateExpiresWithin1Week"
+                "annotations" = {
+                  "description" = "The domain that this cert covers will be unavailable after {{ $value | humanizeDuration }}. Clients using endpoints that this cert protects will start to fail in {{ $value | humanizeDuration }}."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
+                  "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
+                }
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 604800"
+                "for" = "0"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}"
+                }
+              },{
+                "alert" = "CertificateExpiresWithin2Days"
+                "annotations" = {
+                  "description" = "The domain that this cert covers will be unavailable after {{ $value | humanizeDuration }}. Clients using endpoints that this cert protects will start to fail in {{ $value | humanizeDuration }}."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
+                  "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
+                }
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 172800"
+                "for" = "0"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
+                }
+              }, {
+                "alert" = "CertManagerCertNotReady"
+                "expr" = <<-EOF
+                  max by (name, exported_namespace, namespace, condition) (
+                    certmanager_certificate_ready_status{condition!="True"} == 1
+                  )
+                EOF
+                "for" = "10m"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
+                }
+                "annotations" = {
+                  "summary" = "The cert `{{ $labels.name }}` is not ready to serve traffic."
+                  "description" = "This certificate has not been ready to serve traffic for at least 10m. If the cert is being renewed or there is another valid cert, the ingress controller _may_ be able to serve that instead."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertnotready"
+                }
+              },{
+                "alert" = "CertManagerHittingRateLimits"
+                "expr" = <<-EOF
+                  sum by (host) (
+                    rate(certmanager_http_acme_client_request_count{status="429"}[5m])
+                  ) > 0
+                EOF
+                "for" = "5m"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
+                }
+                "annotations" = {
+                  "summary" = "Cert manager hitting LetsEncrypt rate limits."
+                  "description" = "Depending on the rate limit, cert-manager may be unable to generate certificates for up to a week."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagerhittingratelimits"
+                },
+              }
+          ]
+        }
+      ]
+    }
+  }
+}
