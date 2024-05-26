@@ -48,6 +48,10 @@ inputs = {
   data_vpc_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vpc_bucket_prefix = "vpc/${local.environment}"
 
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
   chart_version = "9.9.5"
   chart_release_name = "nginx-ingress-controller"
 

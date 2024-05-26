@@ -10,6 +10,8 @@
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
+| data\_prom\_stack\_bucket | TF state GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
+| data\_prom\_stack\_bucket\_prefix | Folder for the GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
 | data\_vpc\_bucket | The GCS bucket where the VPC configuration is stored. | `string` | n/a | yes |
 | data\_vpc\_bucket\_prefix | The GCS bucket prefix where the VPC configuration is stored. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |

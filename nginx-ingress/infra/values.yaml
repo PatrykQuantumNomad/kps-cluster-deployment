@@ -47,4 +47,8 @@ autoscaling:
 
 ## Prometheus exporter parameters
 metrics:
-  enabled: false
+  enabled: true
+  serviceMonitor:
+    enabled: true
+  prometheusRule:
+    enabled: true
