@@ -29,4 +29,6 @@ cainjector:
 
 # Metrics Parameters
 metrics:
-  enabled: false
+  enabled: true
+  serviceMonitor:
+    enabled: true
