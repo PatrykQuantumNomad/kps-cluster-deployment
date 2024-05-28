@@ -88,7 +88,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
                 "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 1209600"
-                "for" = "0"
+                "for" = "24h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_info}"
                 }
@@ -100,7 +100,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
                 "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 604800"
-                "for" = "0"
+                "for" = "12h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}"
                 }
@@ -112,7 +112,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
                 "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 172800"
-                "for" = "0"
+                "for" = "1h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
                 }
