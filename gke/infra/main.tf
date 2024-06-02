@@ -58,6 +58,7 @@ module "cluster" {
     intranode_visibility     = true
     vertical_pod_autoscaling = true
     l4_ilb_subsetting        = true
+    identity_service_config  = true
 
     resource_usage_export = {
       dataset = var.gke_usage_metering_dataset

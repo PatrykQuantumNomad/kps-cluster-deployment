@@ -32,6 +32,9 @@ resource "google_container_cluster" "cluster" {
   initial_node_count          = 1
   remove_default_node_pool    = true
   deletion_protection         = var.deletion_protection
+  identity_service_config {
+    enabled = var.enable_features.identity_service_config
+  }
   datapath_provider = (
     var.enable_features.dataplane_v2
     ? "ADVANCED_DATAPATH"

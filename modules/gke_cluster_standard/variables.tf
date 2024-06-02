@@ -174,6 +174,7 @@ variable "enable_features" {
     }))
     vertical_pod_autoscaling = optional(bool, false)
     workload_identity        = optional(bool, true)
+    identity_service_config  = optional(bool, false)
   })
   default = {
     workload_identity = true
