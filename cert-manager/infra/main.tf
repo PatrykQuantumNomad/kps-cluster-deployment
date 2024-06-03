@@ -112,6 +112,18 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
                 "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 172800"
+                "for" = "4h"
+                "labels" = {
+                  "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}"
+                }
+              },{
+                "alert" = "CertificateExpiresWithin1Day"
+                "annotations" = {
+                  "description" = "The domain that this cert covers will be unavailable after {{ $value | humanizeDuration }}. Clients using endpoints that this cert protects will start to fail in {{ $value | humanizeDuration }}."
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
+                  "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
+                }
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 86400"
                 "for" = "1h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
