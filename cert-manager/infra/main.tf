@@ -121,7 +121,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                 "alert" = "ShortLivedCertificateExpired"
                 "annotations" = {
                   "description" = "The certificate `{{ $labels.name }}` has expired. Clients using endpoints that this cert protects will start to fail."
-                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#shortlivedcertificateexpired"
+                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertnotready"
                   "summary" = "The short-lived cert `{{ $labels.name }}` has expired."
                 }
                 "expr" = "avg by (name, namespace)(time() - certmanager_certificate_expiration_timestamp_seconds{job='cert-manager', name=~'${join("|", local.short_lived_certs)}'}) >= 0"
