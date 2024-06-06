@@ -13,6 +13,7 @@
 | gke\_storageclass\_standard\_retain\_immediate | Stroage class for pd-standard that is retained and not deleted with immediate binding. | `string` | n/a | yes |
 | gke\_storageclass\_standard\_retain\_wait | Stroage class for pd-standard that is retained and not deleted with wait for first consumer binding. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| kubert\_assistant\_namespace | Kubert namespace that contains the assistant tools | `string` | n/a | yes |
 | kubert\_ingress\_namespace | Kubert namespace that contains the ingress tools. | `string` | n/a | yes |
 | kubert\_observability\_namespace | Kubert namespace that contains the observability tools | `string` | n/a | yes |
 | kubert\_security\_namespace | Kubert namespace that contains the security tools | `string` | n/a | yes |
@@ -25,6 +26,7 @@
 
 | Name | Description |
 |------|-------------|
+| kubert\_assistant\_namespace | Kubert Namespace where assistant tools are deployed. |
 | kubert\_ingress\_namespace | Kubert Namespace where ingress tools are deployed. |
 | kubert\_observability\_namespace | Kubert Namespace where observability tools are deployed. |
 | kubert\_security\_namespace | Kubert Namespace where security tools are deployed. |
