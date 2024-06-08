@@ -88,7 +88,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
-                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 1209600"
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 1209600 and on(name) (certmanager_certificate_expiration_timestamp_seconds{name!~'${join("|", local.short_lived_certs)}'})"
                 "for" = "24h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_info}"
@@ -100,7 +100,7 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon"
                   "summary" = "The cert `{{ $labels.name }}` is {{ $value | humanizeDuration }} from expiry, it should have renewed over a week ago."
                 }
-                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 604800"
+                "expr" = "avg by (name, namespace)(certmanager_certificate_expiration_timestamp_seconds - time()) <= 604800 and on(name) (certmanager_certificate_expiration_timestamp_seconds{name!~'${join("|", local.short_lived_certs)}'})"
                 "for" = "12h"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}"
@@ -118,13 +118,12 @@ resource "kubernetes_manifest" "prometheus_cert_manager_alert_rules" {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
                 }
               },{
-                "alert" = "ShortLivedCertificateExpired"
+                "alert" = "CertificateExpired"
                 "annotations" = {
                   "description" = "The certificate `{{ $labels.name }}` has expired. Clients using endpoints that this cert protects will start to fail."
-                  "runbook_url" = "https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertnotready"
-                  "summary" = "The short-lived cert `{{ $labels.name }}` has expired."
+                  "summary" = "Cert `{{ $labels.name }}` has expired."
                 }
-                "expr" = "avg by (name, namespace)(time() - certmanager_certificate_expiration_timestamp_seconds{name=~'${join("|", local.short_lived_certs)}'}) >= 0"
+                "expr" = "avg by (name, namespace)(time() - certmanager_certificate_expiration_timestamp_seconds) >= 0"
                 "for" = "10m"
                 "labels" = {
                   "severity" = "${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}"
