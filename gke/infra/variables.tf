@@ -47,7 +47,6 @@ variable "cluster_network_config" {
     pods_cidr_name                = string
     services_cidr_name            = string
     master_authorized_cidr_blocks = map(string)
-    master_cidr_block             = string
   })
 }
 

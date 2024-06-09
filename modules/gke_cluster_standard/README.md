@@ -321,6 +321,7 @@ module "cluster-1" {
 | master\_version | Master version. |
 | name | Cluster name. |
 | notifications | GKE PubSub notifications topic. |
+| peering\_name | Name of the GKE cluster's VPC Network Peering. |
 | self\_link | Cluster self link. |
 | workload\_identity\_pool | Workload identity pool. |
 

@@ -63,7 +63,6 @@ inputs = {
   gke_usage_metering_dataset = "dev_gke_cluster_metering"
   deletion_protection        = false
   cluster_network_config = {
-    master_cidr_block   = "172.16.0.32/28" # Default CDIR range for GKE master
     pods_cidr_name      = "gke-pods"
     services_cidr_name  = "gke-services"
     master_authorized_cidr_blocks = {}

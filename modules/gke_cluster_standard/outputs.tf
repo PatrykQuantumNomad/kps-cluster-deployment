@@ -59,3 +59,8 @@ output "workload_identity_pool" {
     google_container_cluster.cluster
   ]
 }
+
+output "peering_name" {
+  value = google_container_cluster.cluster.private_cluster_config[0].peering_name
+  description = "Name of the GKE cluster's VPC Network Peering."
+}
