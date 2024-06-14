@@ -52,7 +52,7 @@ inputs = {
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
 
-  chart_version = "9.9.5"
+  chart_version = "11.3.6"
   chart_release_name = "nginx-ingress-controller"
 
   maxmind_license_key_secrete_name = "tc-tekstack-kps-maxmind-sm"
