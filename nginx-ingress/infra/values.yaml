@@ -5,6 +5,7 @@ config:
   use-forwarded-headers: "true"
   use-gzip: "true"
   use-http2: "true"
+allowSnippetAnnotations: true
 extraArgs:
   maxmind-edition-ids: "GeoLite2-ASN,GeoLite2-City,GeoLite2-Country"
 replicaCount: 2
