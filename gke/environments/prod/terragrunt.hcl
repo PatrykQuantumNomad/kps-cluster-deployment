@@ -65,6 +65,7 @@ inputs = {
   cluster_network_config = {
     pods_cidr_name      = "gke-pods"
     services_cidr_name  = "gke-services"
+    pods_additional_cidr_name = "gke-pods-additional"
     master_authorized_cidr_blocks = {}
   }
 

@@ -31,6 +31,7 @@ module "cluster" {
     secondary_range_names    = {
       pods =  var.cluster_network_config.pods_cidr_name
       services =  var.cluster_network_config.services_cidr_name
+      pods_additional = var.cluster_network_config.pods_additional_cidr_name
     }
     master_authorized_ranges = merge({
       "atlantis-vm" = format("%s/32", data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"])

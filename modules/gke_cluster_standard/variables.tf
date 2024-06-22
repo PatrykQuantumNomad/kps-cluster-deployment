@@ -370,6 +370,7 @@ variable "vpc_config" {
     secondary_range_names = optional(object({
       pods     = optional(string, "pods")
       services = optional(string, "services")
+      pods_additional = optional(string, "pods_additional")
     }))
     master_authorized_ranges = optional(map(string))
     stack_type               = optional(string)

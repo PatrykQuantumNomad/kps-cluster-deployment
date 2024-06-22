@@ -45,6 +45,7 @@ variable "cluster_network_config" {
   description = "Cluster network configuration."
   type = object({
     pods_cidr_name                = string
+    pods_additional_cidr_name     = string
     services_cidr_name            = string
     master_authorized_cidr_blocks = map(string)
   })

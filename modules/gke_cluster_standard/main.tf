@@ -265,6 +265,9 @@ resource "google_container_cluster" "cluster" {
         var.vpc_config.secondary_range_names.services
       )
       stack_type = var.vpc_config.stack_type
+      additional_pod_ranges_config {
+        pod_range_names =  [var.vpc_config.secondary_range_names.pods_additional]
+      }
     }
   }
   # Send GKE cluster logs from chosen sources to Cloud Logging.
