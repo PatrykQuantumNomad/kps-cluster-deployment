@@ -48,4 +48,8 @@ inputs = {
   kubert_sso_namespace           = "kubert-sso"
   kubert_observability_namespace = "kubert-observability"
   kubert_assistant_namespace     = "kubert-assistant"
+
+  # Label for observability
+  observability_namespace_selector_key   = "observability"
+  observability_namespace_selector_value = "enabled"
 }

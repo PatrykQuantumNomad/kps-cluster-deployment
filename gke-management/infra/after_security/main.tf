@@ -4,12 +4,20 @@
  * Copyright 2023 Translucent Computing Inc.
  */
 
-resource "kubernetes_namespace" "kubert_ingress" {
+# Creating following namespace after Vault and Linkerd have been deployed
+
+resource "kubernetes_namespace" "kubert_sso" {
   metadata {
-    name = var.kubert_ingress_namespace
+    name = var.kubert_sso_namespace
 
     labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
+
+    annotations = {
+      "linkerd.io/inject" = "enabled"
     }
   }
 
@@ -18,12 +26,18 @@ resource "kubernetes_namespace" "kubert_ingress" {
   }
 }
 
-resource "kubernetes_namespace" "kubert_security" {
+resource "kubernetes_namespace" "kubert_observability" {
   metadata {
-    name = var.kubert_security_namespace
+    name = var.kubert_observability_namespace
 
     labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
+
+    annotations = {
+      "linkerd.io/inject" = "enabled"
     }
   }
 
@@ -32,71 +46,29 @@ resource "kubernetes_namespace" "kubert_security" {
   }
 }
 
-# # Creating following namespace after Vault and Linkerd have been deployed
+resource "kubernetes_namespace" "kubert_assistant" {
+  metadata {
+    name = var.kubert_assistant_namespace
 
-# resource "kubernetes_namespace" "kubert_sso" {
-#   metadata {
-#     name = var.kubert_sso_namespace
+    labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
 
-#     labels = {
-#       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
-#       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
-#       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
-#     }
+    annotations = {
+      "linkerd.io/inject" = "enabled"
+    }
+  }
 
-#     annotations = {
-#       "linkerd.io/inject" = "enabled"
-#     }
-#   }
-
-#   lifecycle {
-#       prevent_destroy = true
-#   }
-# }
-
-# resource "kubernetes_namespace" "kubert_observability" {
-#   metadata {
-#     name = var.kubert_observability_namespace
-
-#     labels = {
-#       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
-#       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
-#       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
-#     }
-
-#     annotations = {
-#       "linkerd.io/inject" = "enabled"
-#     }
-#   }
-
-#   lifecycle {
-#       prevent_destroy = true
-#   }
-# }
-
-# resource "kubernetes_namespace" "kubert_assistant" {
-#   metadata {
-#     name = var.kubert_assistant_namespace
-
-#     labels = {
-#       "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
-#       "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
-#       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
-#     }
-
-#     annotations = {
-#       "linkerd.io/inject" = "enabled"
-#     }
-#   }
-
-#   lifecycle {
-#       prevent_destroy = true
-#   }
-# }
+  lifecycle {
+      prevent_destroy = true
+  }
+}
 
 # Update kube-system labels
 module "kubectl" {
-  source                 = "../../../../../../modules/kubectl_wrapper"
+  source                 = "../../../../../../../modules/kubectl_wrapper"
   cluster_name           = data.google_container_cluster.cluster.name
   cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
   kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"

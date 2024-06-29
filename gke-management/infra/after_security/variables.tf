@@ -40,40 +40,7 @@ variable "data_vault_bucket_prefix" {
   type        = string
 }
 
-# GKE Storage Classes
-
-variable "gke_storageclass_standard_retain_immediate" {
-  type        = string
-  description = "Stroage class for pd-standard that is retained and not deleted with immediate binding."
-}
-
-variable "gke_storageclass_standard_retain_wait" {
-  type        = string
-  description = "Stroage class for pd-standard that is retained and not deleted with wait for first consumer binding."
-}
-
-variable "gke_storageclass_standard_delete_immediate" {
-  type        = string
-  description = "Stroage class for pd-standard that is deleted with immediate binding."
-}
-
-variable "gke_storageclass_standard_delete_wait" {
-  type        = string
-  description = "Stroage class for pd-standard that deleted with wait for first consumer binding."
-}
-
-
 ## Namespaces
-
-variable "kubert_ingress_namespace" {
-  description = "Kubert namespace that contains the ingress tools."
-  type        = string
-}
-
-variable "kubert_security_namespace" {
-  description = "Kubert namespace that contains the security tools"
-  type        = string
-}
 
 variable "kubert_sso_namespace" {
   description = "Kubert namespace that contains the SSO tools"
