@@ -31,7 +31,6 @@ module "cluster" {
     secondary_range_names    = {
       pods =  var.cluster_network_config.pods_cidr_name
       services =  var.cluster_network_config.services_cidr_name
-      pods_additional = var.cluster_network_config.pods_additional_cidr_name
     }
     master_authorized_ranges = merge({
       "atlantis-vm" = format("%s/32", data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"])
@@ -44,8 +43,12 @@ module "cluster" {
   }
 
   private_cluster_config = {
-    enable_private_endpoint = false # allow public access via authorized networks
+    enable_private_endpoint = true
     master_global_access    = true
+    peering_config = {
+      export_routes = true
+      import_routes = false
+    }
   }
 
   enable_features = {
@@ -75,7 +78,7 @@ module "cluster" {
   }
 
   enable_addons = {
-    cloudrun                       = true
+    cloudrun                       = false
     config_connector               = false
     dns_cache                      = true
     gce_persistent_disk_csi_driver = true
@@ -83,6 +86,7 @@ module "cluster" {
     gcs_fuse_csi_driver            = false
     horizontal_pod_autoscaling     = true
     http_load_balancing            = true
+    istio                          = null
   }
 
   backup_configs = {
@@ -193,14 +197,4 @@ module "firewall" {
       }]
     }
   }
-}
-
-# Enable the export of custom routes in order to advertise the private pool network to the GKE cluster control plane
-resource "google_compute_network_peering_routes_config" "gke_peering_routes" {
-  depends_on = [ module.cluster ]
-  peering = module.cluster.peering_name
-  network = data.terraform_remote_state.vpc.outputs.vpc_name
-
-  import_custom_routes = false
-  export_custom_routes = true
 }

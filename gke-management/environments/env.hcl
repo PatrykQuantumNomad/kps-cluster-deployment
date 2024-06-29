@@ -20,6 +20,6 @@ locals {
   terraform_version = ">=1.6"
 
   # Provider Version
-  provider_google_version     = "5.10.0"
+  provider_google_version     = "5.35.0"
   provider_kubernetes_version = "2.24.0"
 }

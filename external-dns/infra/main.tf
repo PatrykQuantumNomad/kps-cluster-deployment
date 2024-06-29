@@ -9,6 +9,13 @@ locals {
   external_dns_secert_key_name = "credentials.json"
 
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
+
+  metrics = <<EOF
+metrics:
+  enabled: ${var.enable_metrics}
+  serviceMonitor:
+    enabled: ${var.enable_metrics}
+EOF
 }
 
 # Create service account for Cloud DNS access
@@ -47,6 +54,7 @@ resource "helm_release" "external_dns" {
   values = [
     "${file("values.yaml")}",
     yamlencode({resources=var.resources}),
+    local.metrics
   ]
 
   # Google project
@@ -66,21 +74,12 @@ resource "helm_release" "external_dns" {
     value = [data.terraform_remote_state.ingress.outputs.ingress_class_name]
   }
 
-  set {
-    name = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
-  }
-}
-
-resource "kubernetes_config_map" "dashboards" {
-  metadata {
-    namespace = local.namespace
-    name = "external-dns-dashboards"
-    labels = {
-      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+  # Conditional set for metrics
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_key}"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_value
     }
-  }
-  data = {
-    "external-dsn.json" = file("${path.module}/dashboard/main.json")
   }
 }

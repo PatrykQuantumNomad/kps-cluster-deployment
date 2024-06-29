@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # VPC TF state config
   data_vpc_bucket        = "tc-tekstack-kps-terraform-state-bucket"
@@ -80,4 +80,6 @@ inputs = {
 
   ingress_class_resource_name = "kubert-nginx"
   ingress_class_resource_controller_class = "k8s.io/ingress-nginx-kubert"
+
+  enable_metrics = false  # Default to false, change to true after observability tools are deployed
 }

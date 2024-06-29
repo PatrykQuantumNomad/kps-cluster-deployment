@@ -131,6 +131,7 @@ variable "enable_addons" {
     }))
     kalm           = optional(bool, false)
     network_policy = optional(bool, false)
+    stateful_ha    = optional(bool, false)
   })
   default = {
     horizontal_pod_autoscaling = true
@@ -143,6 +144,7 @@ variable "enable_features" {
   description = "Enable cluster-level features. Certain features allow configuration."
   type = object({
     binary_authorization = optional(bool, false)
+    cilium_clusterwide_network_policy = optional(bool, false)
     cost_management      = optional(bool, false)
     dns = optional(object({
       provider = optional(string)
@@ -167,6 +169,7 @@ variable "enable_features" {
       enable_network_egress_metering       = optional(bool)
       enable_resource_consumption_metering = optional(bool)
     }))
+    service_external_ips = optional(bool, true)
     shielded_nodes = optional(bool, false)
     tpu            = optional(bool, false)
     upgrade_notifications = optional(object({
@@ -280,6 +283,10 @@ variable "monitoring_config" {
 
     # Google Cloud Managed Service for Prometheus
     enable_managed_prometheus = optional(bool, true)
+    advanced_datapath_observability = optional(object({
+      enable_metrics = bool
+      enable_relay   = optional(bool)
+    }))
   })
   default  = {}
   nullable = false
@@ -308,6 +315,28 @@ variable "monitoring_config" {
     ]) ? var.monitoring_config.enable_managed_prometheus : true
     error_message = "Kube state metrics collection requires Google Cloud Managed Service for Prometheus to be enabled."
   }
+  validation {
+    condition = (
+      try(
+        var.monitoring_config.advanced_datapath_observability.relay_mode,
+        null
+      ) == null
+      ||
+      contains(
+        [
+          "RELAY_MODE_UNSPECIFIED",
+          "DISABLED",
+          "INTERNAL_VPC_LB",
+          "EXTERNAL_LB"
+        ],
+        try(
+          var.monitoring_config.advanced_datapath_observability.relay_mode,
+          ""
+        )
+      )
+    )
+    error_message = "Invalid relay mode value."
+  }
 }
 
 variable "name" {
@@ -321,6 +350,8 @@ variable "node_config" {
     boot_disk_kms_key = optional(string)
     service_account   = optional(string)
     tags              = optional(list(string))
+    k8s_labels        = optional(map(string))
+    labels            = optional(map(string))
   })
   default = {}
 }
@@ -363,6 +394,7 @@ variable "vpc_config" {
     network                = string
     subnetwork             = string
     master_ipv4_cidr_block = optional(string)
+    master_endpoint_subnetwork = optional(string)
     secondary_range_blocks = optional(object({
       pods     = string
       services = string
@@ -370,8 +402,8 @@ variable "vpc_config" {
     secondary_range_names = optional(object({
       pods     = optional(string, "pods")
       services = optional(string, "services")
-      pods_additional = optional(string, "pods_additional")
     }))
+    additional_ranges        = optional(list(string))
     master_authorized_ranges = optional(map(string))
     stack_type               = optional(string)
   })

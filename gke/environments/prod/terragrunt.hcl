@@ -59,20 +59,19 @@ inputs = {
 
   # Cluster properties
   cluster_name               = "tc-tekstack-kps-${local.environment}-cluster"
-  max_pods_per_node          = 100
+  max_pods_per_node          = 60
   gke_usage_metering_dataset = "dev_gke_cluster_metering"
   deletion_protection        = false
   cluster_network_config = {
-    pods_cidr_name      = "gke-pods"
+    pods_cidr_name      = "gke-more-pods"
     services_cidr_name  = "gke-services"
-    pods_additional_cidr_name = "gke-pods-additional"
     master_authorized_cidr_blocks = {}
   }
 
   # Node pools
   node_pools = {
     "tc-tekstack-kps-common-np" = {
-      gke_version        = "1.27.3-gke.100"
+      gke_version        = "1.29.4-gke.1043002"
       machine_type       = "e2-standard-4"
       disk_size_gb       = "100"
       disk_type          = "pd-standard"
@@ -92,7 +91,7 @@ inputs = {
     "backup-all-${local.environment}" = {
         description = "Backing up all the resources in the cluster."
         region   = local.region
-        schedule = "0 0 * * 1,4"  # At 00:00 on Monday (1) and Thursday (4)
+        schedule = "0 0 * * 6"  # At 00:00 on Saturday
         retention_policy_days = 4
         retention_policy_lock = false
         include_volume_data = true

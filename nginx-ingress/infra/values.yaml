@@ -45,11 +45,3 @@ autoscaling:
   maxReplicas: 2
   targetCPU: ""
   targetMemory: ""
-
-## Prometheus exporter parameters
-metrics:
-  enabled: true
-  serviceMonitor:
-    enabled: true
-  prometheusRule:
-    enabled: true

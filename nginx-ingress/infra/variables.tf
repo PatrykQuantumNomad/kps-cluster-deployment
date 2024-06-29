@@ -111,3 +111,9 @@ variable "ingress_class_resource_controller_class" {
   description = "Controller class for the ingress class resource."
   type        = string
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}

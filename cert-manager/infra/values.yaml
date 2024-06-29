@@ -26,9 +26,3 @@ webhook:
 # CAInjector deployment parameters
 cainjector:
   replicaCount: 1
-
-# Metrics Parameters
-metrics:
-  enabled: true
-  serviceMonitor:
-    enabled: true

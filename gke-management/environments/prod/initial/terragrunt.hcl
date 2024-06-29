@@ -12,7 +12,7 @@ include "root" {
 
 # Include the infra
 terraform {
-  source = "${get_terragrunt_dir()}/../../infra"
+  source = "${get_terragrunt_dir()}/../../../infra/initial"
 }
 
 locals {
@@ -26,8 +26,8 @@ locals {
   zone1            = local.environment_vars.locals.zone1
   service_account  = local.environment_vars.locals.service_account
 
-  # This will get the directory name 'stage'
-  environment = basename(path_relative_to_include())
+  # This will get the directory name
+  environment = element(split("/",path_relative_to_include()), 0)
 }
 
 # Inputs for infra
@@ -40,10 +40,6 @@ inputs = {
   cluster_name        = "tc-tekstack-kps-${local.environment}-cluster"
   cluster_location    = local.zone1
 
-  # Vault TF state config
-  data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
-
   # Storage class
   gke_storageclass_standard_retain_immediate = "kubert-standard-retain-immediate"
   gke_storageclass_standard_retain_wait      = "kubert-standard-retain-wait"
@@ -53,10 +49,8 @@ inputs = {
   # Namespaces
   kubert_ingress_namespace       = "kubert-ingress"
   kubert_security_namespace      = "kubert-security"
-  kubert_sso_namespace           = "kubert-sso"
-  kubert_observability_namespace = "kubert-observability"
-  kubert_assistant_namespace     = "kubert-assistant"
 
+  # Label for observability
   observability_namespace_selector_key   = "observability"
   observability_namespace_selector_value = "enabled"
 }

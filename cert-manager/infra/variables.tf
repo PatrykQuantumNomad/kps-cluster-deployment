@@ -100,3 +100,9 @@ variable "cainjector_resources" {
   })
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}

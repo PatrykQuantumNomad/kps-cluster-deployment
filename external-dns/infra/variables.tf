@@ -87,3 +87,9 @@ variable "external_service_account_name" {
   type        = string
   description = "Service account name to be used with external DNS."
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}

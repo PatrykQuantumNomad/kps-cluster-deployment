@@ -21,9 +21,3 @@ txtOwnerId: "kubert"
 interval: "1m"
 logLevel: info
 logFormat: json
-
-## Prometheus Exporter
-metrics:
-  enabled: true
-  serviceMonitor:
-    enabled: true

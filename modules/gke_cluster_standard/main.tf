@@ -32,6 +32,8 @@ resource "google_container_cluster" "cluster" {
   initial_node_count          = 1
   remove_default_node_pool    = true
   deletion_protection         = var.deletion_protection
+  enable_cilium_clusterwide_network_policy = var.enable_features.cilium_clusterwide_network_policy
+
   identity_service_config {
     enabled = var.enable_features.identity_service_config
   }
@@ -46,6 +48,8 @@ resource "google_container_cluster" "cluster" {
     boot_disk_kms_key = var.node_config.boot_disk_kms_key
     service_account   = var.node_config.service_account
     tags              = var.node_config.tags
+    labels            = var.node_config.k8s_labels
+    resource_labels   = var.node_config.labels
     dynamic "shielded_instance_config" {
       for_each = var.enable_features.shielded_nodes ? [""] : []
       content {
@@ -101,6 +105,9 @@ resource "google_container_cluster" "cluster" {
     }
     gke_backup_agent_config {
       enabled = var.backup_configs.enable_backup_agent
+    }
+    stateful_ha_config {
+      enabled = var.enable_addons.stateful_ha
     }
   }
   dynamic "authenticator_groups_config" {
@@ -253,6 +260,12 @@ resource "google_container_cluster" "cluster" {
         var.vpc_config.secondary_range_blocks.services
       )
       stack_type = var.vpc_config.stack_type
+      dynamic "additional_pod_ranges_config" {
+        for_each = var.vpc_config.additional_ranges != null ? [""] : []
+        content {
+          pod_range_names = var.vpc_config.additional_ranges
+        }
+      }
     }
   }
   dynamic "ip_allocation_policy" {
@@ -265,8 +278,11 @@ resource "google_container_cluster" "cluster" {
         var.vpc_config.secondary_range_names.services
       )
       stack_type = var.vpc_config.stack_type
-      additional_pod_ranges_config {
-        pod_range_names =  [var.vpc_config.secondary_range_names.pods_additional]
+      dynamic "additional_pod_ranges_config" {
+        for_each = var.vpc_config.additional_ranges != null ? [""] : []
+        content {
+          pod_range_names = var.vpc_config.additional_ranges
+        }
       }
     }
   }
@@ -373,6 +389,21 @@ resource "google_container_cluster" "cluster" {
     managed_prometheus {
       enabled = var.monitoring_config.enable_managed_prometheus
     }
+    dynamic "advanced_datapath_observability_config" {
+      for_each = (
+        var.monitoring_config.advanced_datapath_observability == null
+        ? []
+        : [""]
+      )
+      content {
+        enable_metrics = (
+          var.monitoring_config.advanced_datapath_observability.enable_metrics
+        )
+        enable_relay = (
+          var.monitoring_config.advanced_datapath_observability.enable_relay
+        )
+      }
+    }
   }
   # Dataplane V2 has built-in network policies
   dynamic "network_policy" {
@@ -406,6 +437,7 @@ resource "google_container_cluster" "cluster" {
     content {
       enable_private_nodes    = true
       enable_private_endpoint = var.private_cluster_config.enable_private_endpoint
+      private_endpoint_subnetwork = try(var.vpc_config.master_endpoint_subnetwork, null)
       master_ipv4_cidr_block  = try(var.vpc_config.master_ipv4_cidr_block, null)
       master_global_access_config {
         enabled = var.private_cluster_config.master_global_access
@@ -440,6 +472,12 @@ resource "google_container_cluster" "cluster" {
       bigquery_destination {
         dataset_id = var.enable_features.resource_usage_export.dataset
       }
+    }
+  }
+  dynamic "service_external_ips_config" {
+    for_each = !var.enable_features.service_external_ips ? [""] : []
+    content {
+      enabled = var.enable_features.service_external_ips
     }
   }
   dynamic "vertical_pod_autoscaling" {
