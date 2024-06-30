@@ -27,7 +27,7 @@ module "cluster" {
   vpc_config = {
     network                  = data.terraform_remote_state.vpc.outputs.vpc_id
     subnetwork               = data.terraform_remote_state.vpc.outputs.vpc_subnet_ids["${var.region}/tc-tekstack-kps-${var.short_region}-${var.environment}-subnet"]
-    master_ipv4_cidr_block   = data.terraform_remote_state.vpc.outputs.kubert_gke_master_cidr_block
+    master_ipv4_cidr_block   = var.cluster_network_config.master_ipv4_cidr_block
     secondary_range_names    = {
       pods =  var.cluster_network_config.pods_cidr_name
       services =  var.cluster_network_config.services_cidr_name
@@ -35,7 +35,6 @@ module "cluster" {
     master_authorized_ranges = merge({
       "atlantis-vm" = format("%s/32", data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"])
       "bastion-vm" = format("%s/32", data.terraform_remote_state.bastion.outputs.bastion_id)
-      "worker-pool" = data.terraform_remote_state.vpc.outputs.worker_pool_cidr
     },
     var.cluster_network_config.master_authorized_cidr_blocks
     )
@@ -45,10 +44,6 @@ module "cluster" {
   private_cluster_config = {
     enable_private_endpoint = true
     master_global_access    = true
-    peering_config = {
-      export_routes = true
-      import_routes = false
-    }
   }
 
   enable_features = {

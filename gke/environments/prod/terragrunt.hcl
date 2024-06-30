@@ -66,6 +66,7 @@ inputs = {
     pods_cidr_name      = "gke-more-pods"
     services_cidr_name  = "gke-services"
     master_authorized_cidr_blocks = {}
+    master_ipv4_cidr_block = "172.16.0.32/28"
   }
 
   # Node pools
