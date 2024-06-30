@@ -81,5 +81,5 @@ inputs = {
   ingress_class_resource_name = "kubert-nginx"
   ingress_class_resource_controller_class = "k8s.io/ingress-nginx-kubert"
 
-  enable_metrics = false  # Default to false, change to true after observability tools are deployed
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }
