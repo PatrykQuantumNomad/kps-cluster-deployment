@@ -1,13 +1,69 @@
 config:
-  use-geoip2: "true"
-  use-geoip: "true"
+  use-geoip2: "false"
+  use-geoip: "false"
   enable-real-ip: "true"
   use-forwarded-headers: "true"
+  compute-full-forwarded-for: "true"
+  proxy-real-ip-cidr: "34.130.9.49/32,130.211.0.0/22,35.191.0.0/16"
+  use-proxy-protocol: "false"
+  service-upstream: "true"
   use-gzip: "true"
   use-http2: "true"
+  enable-vts-status: "true"
+  log-format-escape-json: "true"
+  log-format-upstream: '{
+                    "msec": "$msec",
+                    "connection": "$connection",
+                    "connection_requests": "$connection_requests",
+                    "pid": "$pid",
+                    "request_id": "$request_id",
+                    "request_length": "$request_length",
+                    "remote_addr": "$remote_addr",
+                    "remote_user": "$remote_user",
+                    "remote_port": "$remote_port",
+                    "time_local": "$time_local",
+                    "time_iso8601": "$time_iso8601",
+                    "request": "$request",
+                    "request_uri": "$request_uri",
+                    "args": "$args",
+                    "status": "$status",
+                    "body_bytes_sent": "$body_bytes_sent",
+                    "bytes_sent": "$bytes_sent",
+                    "http_referer": "$http_referer",
+                    "http_user_agent": "$http_user_agent",
+                    "http_x_forwarded_for": "$http_x_forwarded_for",
+                    "http_host": "$http_host",
+                    "server_name": "$server_name",
+                    "request_time": "$request_time",
+                    "upstream": "$upstream_addr",
+                    "upstream_connect_time": "$upstream_connect_time",
+                    "upstream_header_time": "$upstream_header_time",
+                    "upstream_response_time": "$upstream_response_time",
+                    "upstream_response_length": "$upstream_response_length",
+                    "upstream_cache_status": "$upstream_cache_status",
+                    "ssl_protocol": "$ssl_protocol",
+                    "ssl_cipher": "$ssl_cipher",
+                    "scheme": "$scheme",
+                    "request_method": "$request_method",
+                    "server_protocol": "$server_protocol",
+                    "pipe": "$pipe",
+                    "gzip_ratio": "$gzip_ratio"
+                    }'
 allowSnippetAnnotations: true
+podAnnotations: |
+  linkerd.io/inject: enabled
+  config.linkerd.io/proxy-cpu-limit: 100m
+  config.linkerd.io/proxy-cpu-request: 100m
+  config.linkerd.io/proxy-memory-limit: 128Mi
+  config.linkerd.io/proxy-memory-request: 128Mi
+  config.linkerd.io/skip-inbound-ports: 443,80
+  config.linkerd.io/proxy-log-level: linkerd=debug,warn
+service:
+  externalTrafficPolicy: "Local"
 extraArgs:
   maxmind-edition-ids: "GeoLite2-ASN,GeoLite2-City,GeoLite2-Country"
+  maxmind-retries-timeout: "30s"
+  maxmind-retries-count: 5
 replicaCount: 2
 topologySpreadConstraints:
   - maxSkew: 1

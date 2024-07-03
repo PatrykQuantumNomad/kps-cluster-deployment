@@ -36,9 +36,7 @@ resource "kubernetes_namespace" "kubert_observability" {
       "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
     }
 
-    annotations = {
-      "linkerd.io/inject" = "enabled"
-    }
+    annotations = {}
   }
 
   lifecycle {
