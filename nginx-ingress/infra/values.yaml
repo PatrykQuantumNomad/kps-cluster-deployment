@@ -2,14 +2,16 @@ config:
   use-geoip2: "false"
   use-geoip: "false"
   enable-real-ip: "true"
+  proxy-real-ip-cidr: "0.0.0.0/0"
+  real-ip-header: "X-Forwarded-For"
   use-forwarded-headers: "true"
   compute-full-forwarded-for: "true"
-  proxy-real-ip-cidr: "34.130.9.49/32,130.211.0.0/22,35.191.0.0/16"
   use-proxy-protocol: "false"
   service-upstream: "true"
   use-gzip: "true"
   use-http2: "true"
   enable-vts-status: "true"
+  ssl-redirect: "true"
   log-format-escape-json: "true"
   log-format-upstream: '{
                     "msec": "$msec",
@@ -57,7 +59,6 @@ podAnnotations: |
   config.linkerd.io/proxy-memory-limit: 128Mi
   config.linkerd.io/proxy-memory-request: 128Mi
   config.linkerd.io/skip-inbound-ports: 443,80
-  config.linkerd.io/proxy-log-level: linkerd=debug,warn
 service:
   externalTrafficPolicy: "Local"
 extraArgs:

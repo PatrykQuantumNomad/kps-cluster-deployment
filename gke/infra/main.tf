@@ -185,10 +185,10 @@ module "firewall" {
     allow-gke-control-plane = {
       description = "Allow control plane access to pods."
       targets     = ["kps-node"]
-      source_ranges = [data.terraform_remote_state.vpc.outputs.kubert_gke_master_cidr_block]
+      source_ranges = [var.cluster_network_config.master_ipv4_cidr_block]
       rules = [{
         protocol = "tcp"
-        ports    = [15017, 9443, 8443, 8089]
+        ports    = [15017, 9443, 8443, 8089, 10250]
       }]
     }
   }
