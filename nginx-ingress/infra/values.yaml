@@ -1,5 +1,5 @@
 config:
-  use-geoip2: "false"
+  use-geoip2: "true"
   use-geoip: "false"
   enable-real-ip: "true"
   proxy-real-ip-cidr: "0.0.0.0/0"
@@ -49,7 +49,9 @@ config:
                     "request_method": "$request_method",
                     "server_protocol": "$server_protocol",
                     "pipe": "$pipe",
-                    "gzip_ratio": "$gzip_ratio"
+                    "gzip_ratio": "$gzip_ratio",
+                    "geoip_country_code": "$geoip2_country_code",
+                    "geoip_country_name": "$geoip2_country_name"
                     }'
 allowSnippetAnnotations: true
 podAnnotations: |
@@ -58,7 +60,7 @@ podAnnotations: |
   config.linkerd.io/proxy-cpu-request: 100m
   config.linkerd.io/proxy-memory-limit: 128Mi
   config.linkerd.io/proxy-memory-request: 128Mi
-  config.linkerd.io/skip-inbound-ports: 443,80
+  config.linkerd.io/skip-inbound-ports: "8080,8443"
 service:
   externalTrafficPolicy: "Local"
 extraArgs:

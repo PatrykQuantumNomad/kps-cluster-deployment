@@ -90,16 +90,29 @@ data "terraform_remote_state" "prom_stack" {
   }
 }
 
-resource "kubernetes_config_map" "dashboards_1" {
+resource "kubernetes_config_map" "dashboards_0" {
   count   = var.enable_metrics ? 1 : 0
   metadata {
     namespace = local.namespace
-    name = "ingress-controller-dashboards"
+    name = "ingress-controller-metrics-dashboards"
     labels = {
       (local.grafana_dashboard_label_key != null ? local.grafana_dashboard_label_key : "") = (local.grafana_dashboard_label_value != null ? local.grafana_dashboard_label_value : "")
     }
   }
   data = {
-    "ingress-controller.json" = file("${path.module}/dashboard/main.json")
+    "ingress-controller.json" = file("${path.module}/dashboard/metrics.json")
+  }
+}
+resource "kubernetes_config_map" "dashboards_1" {
+  count   = var.enable_metrics ? 1 : 0
+  metadata {
+    namespace = local.namespace
+    name = "ingress-controller-logs-dashboards"
+    labels = {
+      (local.grafana_dashboard_label_key != null ? local.grafana_dashboard_label_key : "") = (local.grafana_dashboard_label_value != null ? local.grafana_dashboard_label_value : "")
+    }
+  }
+  data = {
+    "ingress-controller-logs.json" = file("${path.module}/dashboard/access-logs.json")
   }
 }

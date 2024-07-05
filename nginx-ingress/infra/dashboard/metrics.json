@@ -1753,7 +1753,7 @@
     ]
   },
   "timezone": "browser",
-  "title": "NGINX Ingress controller",
+  "title": "NGINX Ingress Metrics",
   "uid": "nginx",
   "version": 1,
   "weekStart": ""
