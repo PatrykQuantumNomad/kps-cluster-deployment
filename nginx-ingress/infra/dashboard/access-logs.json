@@ -20,7 +20,7 @@
   "fiscalYearStartMonth": 0,
   "gnetId": 13865,
   "graphTooltip": 0,
-  "id": 120,
+  "id": 125,
   "links": [],
   "panels": [
     {
@@ -406,12 +406,12 @@
         },
         "view": {
           "allLayers": true,
-          "id": "fit",
+          "id": "north-america",
           "lastOnly": false,
           "lat": 40,
           "layer": "Layer 0",
           "lon": -100,
-          "zoom": 15
+          "zoom": 3
         }
       },
       "pluginVersion": "11.1.0",
@@ -755,8 +755,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "purple",
-                "value": null
+                "color": "purple"
               }
             ]
           },
@@ -912,8 +911,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -1040,8 +1038,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -1166,8 +1163,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -1292,8 +1288,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -1416,8 +1411,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -2227,6 +2221,6 @@
   "timezone": "",
   "title": "NGINX Ingress Access Logs",
   "uid": "fgc-nginx01-web-analytics",
-  "version": 14,
+  "version": 1,
   "weekStart": ""
 }
