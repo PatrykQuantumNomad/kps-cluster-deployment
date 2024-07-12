@@ -34,7 +34,7 @@ module "cluster" {
     }
     master_authorized_ranges = merge({
       "atlantis-vm" = format("%s/32", data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"])
-      "bastion-vm" = format("%s/32", data.terraform_remote_state.bastion.outputs.bastion_id)
+      "bastion-vm" = format("%s/32", data.terraform_remote_state.bastion.outputs.bastion_ip)
     },
     var.cluster_network_config.master_authorized_cidr_blocks
     )
