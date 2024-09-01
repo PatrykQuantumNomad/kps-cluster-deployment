@@ -137,6 +137,7 @@ module "nodepools" {
     autoscaling = {
       min_node_count = each.value.min_node_count
       max_node_count = each.value.max_node_count
+      location_policy = each.value.location_policy
     }
     management = {
       auto_repair  = true
@@ -154,11 +155,13 @@ module "nodepools" {
   }
 
   node_config = {
-    machine_type = each.value.machine_type
-    disk_size_gb = each.value.disk_size_gb
-    disk_type    = each.value.disk_type
-    image_type   = each.value.image_type
-    preemptible  = each.value.preemptible
+    machine_type      = each.value.machine_type
+    disk_size_gb      = each.value.disk_size_gb
+    disk_type         = each.value.disk_type
+    image_type        = each.value.image_type
+    preemptible       = each.value.preemptible
+    spot              = each.value.spot
+    guest_accelerator = each.value.guest_accelerator
 
     shielded_instance_config = {
       enable_integrity_monitoring = true

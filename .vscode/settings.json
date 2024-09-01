@@ -38,6 +38,9 @@
     },
     "cSpell.words": [
         "certmanager",
+        "nodepool",
+        "nodepools",
+        "preemptible",
         "runbook"
     ]
 }

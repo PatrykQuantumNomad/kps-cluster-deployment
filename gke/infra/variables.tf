@@ -148,11 +148,24 @@ variable "node_pools" {
     image_type         = string
     disk_size_gb       = number
     disk_type          = string
-    preemptible        = bool
+    preemptible        = optional(bool)
+    spot               = optional(bool)
     initial_node_count = number
     min_node_count     = number
     max_node_count     = number
-    node_selector      = map(string)
+    node_selector      = optional(map(string))
     node_locations     = list(string)
+    location_policy    = optional(string)
+    guest_accelerator = optional(object({
+      type = string
+      count = number
+      gpu_driver = object({
+        version = string
+      })
+      gpu_sharing_config = object({
+        gpu_sharing_strategy = string
+        max_shared_clients_per_gpu = number
+      })
+    }))
   }))
 }

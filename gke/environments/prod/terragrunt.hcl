@@ -72,7 +72,7 @@ inputs = {
   # Node pools
   node_pools = {
     "tc-tekstack-kps-common-np" = {
-      gke_version        = "1.29.4-gke.1043002"
+      gke_version        = "1.29.7-gke.1104000"
       machine_type       = "e2-standard-4"
       disk_size_gb       = "100"
       disk_type          = "pd-standard"
@@ -83,6 +83,32 @@ inputs = {
       max_node_count     = 16
       node_selector      = {"node"="common"}
       node_locations     = [local.zone1,local.zone2]
+    }
+    "tc-tekstack-kps-gpu-np" = {
+      gke_version        = "1.29.7-gke.1104000"
+      machine_type       = "g2-standard-4"
+      disk_size_gb       = "100"
+      disk_type          = "pd-balanced"
+      image_type         = "UBUNTU_CONTAINERD"
+      node_selector      = {"node"="gpu"}
+      node_locations     = [local.zone1]
+      preemptible        = false
+      spot               = true
+      initial_node_count = 1
+      min_node_count     = 0
+      max_node_count     = 1
+      location_policy = "ANY"
+      guest_accelerator = {
+        type = "nvidia-l4"
+        count = 1
+        gpu_driver = {
+          version = "DEFAULT"
+        }
+        gpu_sharing_config = {
+          gpu_sharing_strategy = "TIME_SHARING"
+          max_shared_clients_per_gpu = 2
+        }
+      }
     }
   }
 
