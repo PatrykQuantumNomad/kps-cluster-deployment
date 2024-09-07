@@ -86,7 +86,7 @@ inputs = {
     }
     "tc-tekstack-kps-gpu-np" = {
       gke_version        = "1.29.7-gke.1104000"
-      machine_type       = "g2-standard-4"
+      machine_type       = "g2-standard-8"
       disk_size_gb       = "100"
       disk_type          = "pd-balanced"
       image_type         = "UBUNTU_CONTAINERD"
