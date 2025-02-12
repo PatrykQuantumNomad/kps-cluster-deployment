@@ -30,3 +30,8 @@ output "kubert_assistant_namespace" {
   description = "Kubert Namespace where assistant tools are deployed."
   value = kubernetes_namespace.kubert_assistant.metadata[0].name
 }
+
+output "kubert_langflow_namespace" {
+  description = "Kubert Namespace where LangFlow is deployed."
+  value = kubernetes_namespace.kubert_langflow.metadata[0].name
+}

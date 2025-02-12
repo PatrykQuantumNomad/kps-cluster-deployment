@@ -64,6 +64,26 @@ resource "kubernetes_namespace" "kubert_assistant" {
   }
 }
 
+resource "kubernetes_namespace" "kubert_langflow" {
+  metadata {
+    name = var.kubert_langflow_namespace
+
+    labels = {
+      "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_cert_namespace_label_selector_value}"
+      "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_key}" = "${data.terraform_remote_state.vault.outputs.vault_injector_namespace_label_selector_value}"
+      "${var.observability_namespace_selector_key}" = "${var.observability_namespace_selector_value}"
+    }
+
+    annotations = {
+      "linkerd.io/inject" = "enabled"
+    }
+  }
+
+  lifecycle {
+      prevent_destroy = true
+  }
+}
+
 # Update kube-system labels
 module "kubectl" {
   source                 = "../../../../../../../modules/kubectl_wrapper"

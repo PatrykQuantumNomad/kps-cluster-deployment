@@ -48,6 +48,7 @@ inputs = {
   kubert_sso_namespace           = "kubert-sso"
   kubert_observability_namespace = "kubert-observability"
   kubert_assistant_namespace     = "kubert-assistant"
+  kubert_langflow_namespace      = "kubert-langflow"
 
   # Label for observability
   observability_namespace_selector_key   = "observability"

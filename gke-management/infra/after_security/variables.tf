@@ -66,3 +66,8 @@ variable "kubert_assistant_namespace" {
   description = "Kubert namespace that contains the assistant tools"
   type        = string
 }
+
+variable "kubert_langflow_namespace" {
+  description = "Kubert namespace that contains the LangFlow deployment"
+  type        = string
+}
