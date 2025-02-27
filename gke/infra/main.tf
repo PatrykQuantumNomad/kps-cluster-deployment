@@ -82,6 +82,7 @@ module "cluster" {
     horizontal_pod_autoscaling     = true
     http_load_balancing            = true
     istio                          = null
+    network_policy                 = true
   }
 
   backup_configs = {
