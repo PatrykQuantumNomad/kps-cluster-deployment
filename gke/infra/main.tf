@@ -197,3 +197,23 @@ module "firewall" {
     }
   }
 }
+
+module "firewall_ssh" {
+  source     = "../../../../../../modules/net_vpc_firewall"
+  project_id = var.project_id
+  network    = data.terraform_remote_state.vpc.outputs.vpc_id
+  default_rules_config = {
+    disabled = true
+  }
+  ingress_rules = {
+    # implicit allow action
+    allow-ssh-ingress-from-iap = {
+      description = "Allow ssh access to nodes from IAP."
+      source_ranges = ["35.235.240.0/20"]
+      rules = [{
+        protocol = "tcp"
+        ports    = [22, 3389]
+      }]
+    }
+  }
+}

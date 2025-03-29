@@ -72,7 +72,7 @@ inputs = {
   # Node pools
   node_pools = {
     "tc-tekstack-kps-common-np" = {
-      gke_version        = "1.30.9-gke.1046000"
+      gke_version        = "1.31.6-gke.1020000"
       machine_type       = "e2-standard-4"
       disk_size_gb       = "100"
       disk_type          = "pd-standard"
